@@ -350,11 +350,11 @@ function alt() {
     <div class="alt-ust">
       <div class="alt-yazi">
         <h2>Satmadan önce gerçek değerini öğren. Almadan önce bütün vitrinleri gez.</h2>
-        <p>ONCEP App Store'da. Android sürümü yakında Google Play'de; çıktığı gün Instagram ve TikTok'ta duyuracağız.</p>
+        <p>ONCEP Google Play ve App Store'da. Yenilikleri Instagram ve TikTok'ta duyuruyoruz.</p>
       </div>
       <div class="rozetler">
+        <a class="rozet" href="https://play.google.com/store/apps/details?id=com.oncep.mobile" target="_blank" rel="noopener"><small>İNDİR</small><b>Google Play</b></a>
         <a class="rozet" href="https://apps.apple.com/tr/app/oncep-2-el-telefon-al-sat/id6824097707" target="_blank" rel="noopener"><small>İNDİR</small><b>App Store</b></a>
-        <span class="rozet"><small>YAKINDA</small><b>Google Play</b></span>
         <a class="rozet" href="https://instagram.com/oncep.tr" target="_blank" rel="noopener"><small>TAKİP ET</small><b>Instagram @oncep.tr</b></a>
         <a class="rozet" href="https://tiktok.com/@oncep.tr" target="_blank" rel="noopener"><small>TAKİP ET</small><b>TikTok @oncep.tr</b></a>
       </div>
@@ -824,7 +824,7 @@ const BETIK = `
 `;
 
 // ---------- Sayfa ----------
-const ACIKLAMA = "Telefonunun gerçek değerini öğren. İlanını koy, şehrindeki onaylı telefoncular teklif versin; mağazaların vitrinini gezmeden gez. App Store'da; yakında Google Play'de.";
+const ACIKLAMA = "Telefonunun gerçek değerini öğren. İlanını koy, şehrindeki onaylı telefoncular teklif versin; mağazaların vitrinini gezmeden gez. Google Play ve App Store'da.";
 const BASLIK = 'ONCEP — Telefonunu sat, mağazalar teklif versin';
 
 const html = `<!DOCTYPE html>
