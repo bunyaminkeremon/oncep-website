@@ -147,8 +147,8 @@ S.adim2 = () => phone(`
 S.ilanim = () => {
   const off = (n, s, a, l, top = false) => `<div style="background: #FFFFFF; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; ${top ? `box-shadow: inset 0 0 0 1.5px ${K.org};` : `box-shadow: 0 1px 0 ${K.line};`}">${row(`${av(n.split(' ').map(x => x[0]).join(''), 28)}${col(`${t(n, 12, 700)}${t(s, 10, 500, K.mut)}`, 1, 'flex: 1; min-width: 0;')}${col(`${t(a, 14, 800, K.navy)}${t(l, 9, 600, K.mut)}`, 1, 'align-items: flex-end;')}`)}${top ? `<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;">${cbtn(L('Kabul Et', 'Accept'), 'org', 'padding: 7px 4px; font-size: 11px;')}${cbtn(L('Reddet', 'Reject'), 'soft', 'padding: 7px 4px; font-size: 11px;')}${cbtn(L('Karşı teklif', 'Counter'), 'out', 'padding: 7px 4px; font-size: 11px;')}</div>` : ''}</div>`;
   return phone(`
-    ${scard('', row(`<div style="width: 50px;">${ph(50, RENK.mor)}</div>${col(`${t('iPhone 14 Pro 256 GB', 12, 700)}${row(tag(L('YAYINDA', 'LIVE'), K.greenT, K.green) + t(L('Min. 35.000 TL', 'Min. 35,000 TL'), 10, 600, K.mut), 5)}`, 4, 'min-width: 0;')}`, 10))}
-    ${grid(2, scard('', col(`${lab(L('EN YÜKSEK', 'HIGHEST'))}${t(L('36.800 TL', '36,800 TL'), 15, 800, K.navy)}`, 2)) + scard('', col(`${lab(L('TEKLİF SÜRESİ', 'OFFER WINDOW'))}${t(L('18 gün kaldı', '18 d left'), 15, 800)}`, 2)), 8)}
+    ${scard('', row(`<div style="width: 50px;">${ph(50, RENK.mor)}</div>${col(`${t('iPhone 14 Pro 256 GB', 12, 700)}${row(tag(L('YAYINDA', 'LIVE'), K.greenT, K.green) + t(L('Fiyat 35.000&nbsp;TL', 'Price 35,000&nbsp;TL'), 10, 600, K.mut), 5)}`, 4, 'min-width: 0;')}`, 10))}
+    ${grid(2, scard('', col(`${lab(L('EN YÜKSEK', 'HIGHEST'))}${t(L('36.800&nbsp;TL', '36,800&nbsp;TL'), 15, 800, K.navy)}`, 2)) + scard('', col(`${lab(L('TEKLİF SÜRESİ', 'OFFER WINDOW'))}${t(L('18 gün kaldı', '18 d left'), 15, 800)}`, 2)), 8)}
     ${lab(L('GELEN TEKLİFLER · 4', 'OFFERS RECEIVED · 4'), K.ink)}
     ${off('Üsküdar GSM', L('★ 4,9 · Üsküdar', '★ 4.9 · Üsküdar'), L('36.800', '36,800'), L('18 gün kaldı', '18 d left'), true)}
     ${off('Şişli Telekom', L('★ 4,7 · Şişli', '★ 4.7 · Şişli'), L('34.200', '34,200'), L('17 gün kaldı', '17 d left'))}
@@ -162,7 +162,7 @@ S.karsi = () => phone(`
 `, {
   title: L('İlanım', 'My Listing'), back: true, over: sheet(`
     ${t(L('Karşı teklif', 'Make a counteroffer'), 17, 800)}
-    ${scard(`background: ${K.tint}; box-shadow: none;`, row(`${av('ŞT', 28)}${col(`${t('Şişli Telekom', 12, 700)}${t(L('34.200 TL teklif verdi', 'Offered 34,200 TL'), 11, 500, K.sub)}`, 1)}`))}
+    ${scard(`background: ${K.tint}; box-shadow: none;`, row(`${av('ŞT', 28)}${col(`${t('Şişli Telekom', 12, 700)}${t(L('34.200&nbsp;TL teklif verdi', 'Offered 34,200&nbsp;TL'), 11, 500, K.sub)}`, 1)}`))}
     ${col(`${lab(L('TUTAR', 'AMOUNT'))}<div style="height: 46px; border-radius: 10px; box-shadow: inset 0 0 0 2px ${K.navy}; display: flex; align-items: center; justify-content: space-between; padding: 0 12px;"><span style="font-size: 22px; font-weight: 800;">${L('36.000', '36,000')}</span>${t('TL', 12, 700, K.mut)}</div>`, 4)}
     ${col(`${lab(L('MESAJ', 'MESSAGE'))}<div style="border-radius: 10px; box-shadow: inset 0 0 0 1.5px ${K.fld}; padding: 9px 10px; font-size: 12px;">${L('Kutusu ve faturası var.', 'Box and receipt included.')}</div>`, 4)}
     ${cbtn(L('Karşı teklifi gönder', 'Send counteroffer'), 'org', 'padding: 12px; font-size: 13px; margin-top: auto;')}
@@ -170,10 +170,10 @@ S.karsi = () => phone(`
 });
 
 S.kesfet = () => phone(`
-  <div style="display: flex; align-items: center; gap: 8px; height: 36px; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px ${K.fld}; padding: 0 10px;">${ic('search', 14, K.mut)}${t(L('Marka, model veya mağaza ara', 'Search brand, model or store'), 11, 500, K.mut)}</div>
+  <div style="display: flex; align-items: center; gap: 8px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px ${K.fld}; padding: 0 10px;">${ic('search', 14, K.mut)}${t(L('Marka, model veya mağaza ara', 'Search brand, model or store'), 11, 500, K.mut)}</div>
   <div style="display: flex; gap: 6px;">${cbtn(`${ic('sliders', 13, '#FFFFFF')}${L('Filtrele · 4', 'Filter · 4')}`, 'navy', 'flex: 1; padding: 7px;')}${cbtn(`${ic('sort', 13, K.navy)}${L('Sırala', 'Sort')}`, 'out', 'flex: 1; padding: 7px;')}<span style="width: 32px; border-radius: 10px; background: ${K.tint}; display: flex; align-items: center; justify-content: center;">${ic('grid', 14, K.navy)}</span></div>
   ${wrap(['Apple ×', L('2. El ×', 'Used ×'), L('Değişensiz ×', 'No replaced parts ×'), L('25–50 bin ×', '25k–50k ×')].map(s => pill(s, true, 'padding: 4px 8px; font-size: 10px;')).join(''), 4)}
-  ${grid(2, minicard('iPhone 14 Pro', L('36.500 TL', '36,500 TL'), RENK.mor, t(L('%91 Batarya', '91% Battery'), 9, 700, K.green)) + minicard('iPhone 13', L('24.500 TL', '24,500 TL'), RENK.gece, t(L('%86 Batarya', '86% Battery'), 9, 700, K.green)) + minicard('iPhone 15', L('38.900 TL', '38,900 TL'), RENK.yesil, t(L('%97 Batarya', '97% Battery'), 9, 700, K.green)) + minicard('iPhone 14', L('29.750 TL', '29,750 TL'), RENK.mavi, t(L('%89 Batarya', '89% Battery'), 9, 700, K.green)), 8)}
+  ${grid(2, minicard('iPhone 14 Pro', L('36.500&nbsp;TL', '36,500&nbsp;TL'), RENK.mor, t(L('%91 Batarya', '91% Battery'), 9, 700, K.green)) + minicard('iPhone 13', L('24.500&nbsp;TL', '24,500&nbsp;TL'), RENK.gece, t(L('%86 Batarya', '86% Battery'), 9, 700, K.green)) + minicard('iPhone 15', L('38.900&nbsp;TL', '38,900&nbsp;TL'), RENK.yesil, t(L('%97 Batarya', '97% Battery'), 9, 700, K.green)) + minicard('iPhone 14', L('29.750&nbsp;TL', '29,750&nbsp;TL'), RENK.mavi, t(L('%89 Batarya', '89% Battery'), 9, 700, K.green)), 8)}
 `, { title: `<span style="color: ${K.navy};">ON</span><span style="color: ${K.org};">CEP</span>`, act: ic('bell', 18, K.ink), nav: navU(0) });
 
 S.filtre = () => phone(`
@@ -188,20 +188,22 @@ S.filtre = () => phone(`
 
 S.detay = () => phone(`
   <div style="margin: -12px -12px 0; position: relative;">${pic(140, RENK.mor, K.tint)}<span style="position: absolute; left: 12px; top: 10px; width: 28px; height: 28px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center;">${ic('back', 15, K.ink)}</span><span style="position: absolute; right: 12px; top: 10px; display: flex; gap: 6px;"><span style="width: 28px; height: 28px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center;">${ic('share', 14, K.ink)}</span><span style="width: 28px; height: 28px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center;">${ic('heart', 14, K.org, 2, K.org)}</span></span><span style="position: absolute; right: 12px; bottom: 10px; font-size: 10px; font-weight: 700; color: #FFFFFF; background: rgba(14,19,48,0.7); padding: 2px 7px; border-radius: 8px;">1 / 5</span></div>
-  ${col(`${t(L('36.500 TL', '36,500 TL'), 22, 800, K.navy)}${t('iPhone 14 Pro 256 GB', 14, 700)}${t(L('182 görüntülenme · 2 gün önce', '182 views · 2 days ago'), 10, 500, K.mut)}`, 3)}
+  ${col(`${t(L('36.500&nbsp;TL', '36,500&nbsp;TL'), 22, 800, K.navy)}${t('iPhone 14 Pro 256 GB', 14, 700)}${t(L('2 gün önce', '2 days ago'), 10, 500, K.mut)}`, 3)}
   ${scard('', col(`${lab(L('TELEFON DURUMU', 'PHONE CONDITION'), K.ink)}${bar5(4, L('Ekran durumu', 'Screen condition'), L('Çok iyi', 'Very good'))}${bar5(3, L('Kasa durumu', 'Body condition'), L('İyi', 'Good'))}<div style="display: flex; justify-content: space-between; font-size: 11px;"><span style="font-weight: 600;">${L('Batarya sağlığı', 'Battery health')}</span><span style="font-weight: 800; color: ${K.green};">${L('%91', '91%')}</span></div>`, 8))}
   ${scard('', row(`${av('ÜG', 30)}${col(`${t('Üsküdar GSM', 12, 700)}${row(stars(5, 10, K.org, K.fld) + t(L('4,9 · 37 değerlendirme', '4.9 · 37 ratings'), 10, 500, K.mut), 4)}`, 2, 'flex: 1;')}${ic('chev', 14, K.mut)}`))}
 `, { pad: 12, gap: 8, nav: `<div style="flex-shrink: 0; display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; padding: 10px 12px 14px; background: #FFFFFF; border-top: 1px solid ${K.line};">${cbtn(`${ic('msg', 14, K.navy)}${L('Mesaj', 'Message')}`, 'out', 'padding: 11px;')}${cbtn(`${ic('call', 14, '#FFFFFF')}${L('İletişime Geç', 'Contact')}`, 'org', 'padding: 11px;')}</div>` });
 
 S.favori = () => {
-  const it = (n, p, d, dc, c, sold = false) => row(`<div style="width: 40px; ${sold ? 'opacity: 0.45;' : ''}">${ph(40, c, K.tint, 8)}</div>${col(`${t(n, 11, 700, sold ? K.mut : K.ink)}${t(p, 12, 800, sold ? K.mut : K.navy, sold ? 'text-decoration: line-through;' : '')}`, 1, 'flex: 1; min-width: 0;')}${sold ? tag(L('SATILDI', 'SOLD'), K.redT, K.red) : `<span style="font-size: 10px; font-weight: 700; color: ${dc}; text-align: right;">${d}</span>`}`, 8, 'padding: 4px 0;');
+  // Fiyat durumu fiyatın ALTINDA (12 Ara 2026): sağda durunca sol sütunu
+  // sıkıştırıyor, "27.900&nbsp;TL" ikiye bölünüyordu.
+  const it = (n, p, d, dc, c, sold = false) => row(`<div style="width: 40px; ${sold ? 'opacity: 0.45;' : ''}">${ph(40, c, K.tint, 8)}</div>${col(`${t(n, 11, 700, sold ? K.mut : K.ink, 'white-space: nowrap; overflow: hidden; text-overflow: ellipsis;')}${t(p, 12, 800, sold ? K.mut : K.navy, `white-space: nowrap;${sold ? ' text-decoration: line-through;' : ''}`)}${d ? t(d, 10, 700, dc) : ''}`, 1, 'flex: 1; min-width: 0;')}${sold ? tag(L('SATILDI', 'SOLD'), K.redT, K.red) : ''}`, 8, 'padding: 4px 0;');
   const g = (n) => row(`${t(n, 11, 800, K.ink, 'flex: 1;')}${cbtn(`${ic('msg', 11, K.navy)}${L('Yaz', 'Message')}`, 'soft', 'padding: 4px 8px; font-size: 10px;')}`, 6, 'padding-top: 2px;');
   return phone(`
     <div style="display: flex; gap: 8px; align-items: center; background: ${K.greenT}; color: ${K.green}; padding: 9px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;">${ic('down2', 15, K.green)}${L('2 ilanın fiyatı düştü', '2 prices dropped')}</div>
-    ${scard('', g('Üsküdar GSM') + it('iPhone 13 128 GB', L('24.500 TL', '24,500 TL'), L('1.500 TL düştü', '1,500 TL lower'), K.green, RENK.gece) + it('Galaxy S23 128 GB', L('27.900 TL', '27,900 TL'), L('Eklediğinden beri aynı', 'Same since you saved it'), K.mut, RENK.krem))}
-    ${scard('', g('Kadıköy Cep') + it('iPhone 15 128 GB', L('38.150 TL', '38,150 TL'), L('750 TL düştü', '750 TL lower'), K.green, RENK.yesil))}
+    ${scard('', g('Üsküdar GSM') + it('iPhone 13 128 GB', L('24.500&nbsp;TL', '24,500&nbsp;TL'), L('1.500&nbsp;TL düştü', '1,500&nbsp;TL lower'), K.green, RENK.gece) + it('Galaxy S23 128 GB', L('27.900&nbsp;TL', '27,900&nbsp;TL'), L('Eklediğinden beri aynı', 'Same since you saved it'), K.mut, RENK.krem))}
+    ${scard('', g('Kadıköy Cep') + it('iPhone 15 128 GB', L('38.150&nbsp;TL', '38,150&nbsp;TL'), L('750&nbsp;TL düştü', '750&nbsp;TL lower'), K.green, RENK.yesil))}
     ${lab(L('ARTIK SATIŞTA DEĞİL', 'NO LONGER FOR SALE'))}
-    ${scard('', it('Pixel 8 128 GB', L('21.000 TL', '21,000 TL'), '', '', RENK.gumus, true) + row(t(L('Benzerlerini gör', 'See similar'), 11, 700, K.navy) + ic('arrow', 12, K.navy), 4, 'padding-top: 2px;'))}
+    ${scard('', it('Pixel 8 128 GB', L('21.000&nbsp;TL', '21,000&nbsp;TL'), '', '', RENK.gumus, true) + row(t(L('Benzerlerini gör', 'See similar'), 11, 700, K.navy) + ic('arrow', 12, K.navy), 4, 'padding-top: 2px;'))}
   `, { title: L('Favorilerim', 'My Favorites'), back: true, gap: 6 });
 };
 
@@ -210,7 +212,7 @@ S.bildirim = () => {
   return phone(`
     ${row(pill(L('Tümü', 'All'), true) + pill(L('Okunmamış · 2', 'Unread · 2')), 5)}
     ${lab(L('BUGÜN', 'TODAY'))}
-    ${scard('padding: 4px 10px;', n('tag', L('Yeni teklif', 'New offer'), L('Üsküdar GSM ilanına 36.800 TL teklif verdi.', 'Üsküdar GSM offered 36,800 TL on your listing.'), '10:24', true) + n('down2', L('Fiyat düştü', 'Price dropped'), L('Favorindeki iPhone 13 1.500 TL ucuzladı.', 'iPhone 13 in your favorites is 1,500 TL cheaper.'), '09:02', true))}
+    ${scard('padding: 4px 10px;', n('tag', L('Yeni teklif', 'New offer'), L('Üsküdar GSM ilanına 36.800&nbsp;TL teklif verdi.', 'Üsküdar GSM offered 36,800&nbsp;TL on your listing.'), '10:24', true) + n('down2', L('Fiyat düştü', 'Price dropped'), L('Favorindeki iPhone 13 1.500&nbsp;TL ucuzladı.', 'iPhone 13 in your favorites is 1,500&nbsp;TL cheaper.'), '09:02', true))}
     ${lab(L('DÜN', 'YESTERDAY'))}
     ${scard('padding: 4px 10px;', n('check', L('İlan onayı', 'Listing approved'), L('iPhone 14 Pro ilanın yayında.', 'Your iPhone 14 Pro listing is live.'), '18:40', false))}
     ${lab(L('BU HAFTA', 'THIS WEEK'))}
@@ -223,17 +225,17 @@ S.bildirimAyar = () => {
   return phone(`
     ${scard(`background: ${K.navy};`, row(`${t(L('Anlık bildirimler', 'Push notifications'), 13, 800, '#FFFFFF', 'flex: 1;')}<span style="width: 34px; height: 20px; border-radius: 10px; background: ${K.org}; position: relative;"><span style="position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 8px; background: #FFFFFF;"></span></span>`))}
     ${scard('padding: 2px 12px;', r(L('Yeni mesaj', 'New message'), true) + r(L('Yeni teklif', 'New offer'), true) + r(L('Teklif durumu', 'Offer status'), true) + r(L('İlan onayı', 'Listing approval'), true) + r(L('Süre dolma uyarısı', 'Expiry warning'), true) + r(L('Favoriler', 'Favorites'), false, L('İlanın favorilendiğinde ya da takip ettiğin ilanın fiyatı düştüğünde', 'When your listing is favorited or a listing you follow drops in price')))}
-    ${t(L('Hesapla ilgili bildirimler her zaman gelir.', 'Account notifications always come through.'), 10, 500, K.mut)}
+    ${t(L('Hesabınla ilgili bildirimler bu seçimlerden bağımsız gelir.', 'Account notifications come through regardless of these options.'), 10, 500, K.mut)}
   `, { title: L('Bildirim ayarları', 'Notification settings'), back: true });
 };
 
 S.sohbet = (withMenu = false) => {
   const b = (me, inner) => `<div style="align-self: ${me ? 'flex-end' : 'flex-start'}; max-width: 80%; background: ${me ? K.navy : '#FFFFFF'}; color: ${me ? '#FFFFFF' : K.ink}; padding: 8px 11px; border-radius: ${me ? '14px 14px 4px 14px' : '14px 14px 14px 4px'}; font-size: 12px; line-height: 1.4; ${me ? '' : `box-shadow: 0 1px 0 ${K.line};`}">${inner}</div>`;
-  const menu = withMenu ? `<div style="position: absolute; right: 16px; top: 72px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 14px 30px rgba(14,19,48,0.25); padding: 4px 0; font-family: ${F}; min-width: 140px;"><div style="display: flex; gap: 8px; align-items: center; padding: 9px 14px; font-size: 12px; font-weight: 700; color: ${K.ink};">${ic('flag', 14, K.ink)}${L('Şikayet et', 'Report')}</div><div style="display: flex; gap: 8px; align-items: center; padding: 9px 14px; font-size: 12px; font-weight: 700; color: ${K.red}; border-top: 1px solid ${K.line};">${ic('block', 14, K.red)}${L('Engelle', 'Block')}</div></div>` : '';
+  const menu = withMenu ? `<div style="position: absolute; right: 16px; top: 72px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 14px 30px rgba(14,19,48,0.25); padding: 4px 0; font-family: ${F}; min-width: 140px;"><div style="display: flex; gap: 8px; align-items: center; padding: 9px 14px; font-size: 12px; font-weight: 700; color: ${K.ink};">${ic('flag', 14, K.ink)}${L('Şikâyet et', 'Report')}</div><div style="display: flex; gap: 8px; align-items: center; padding: 9px 14px; font-size: 12px; font-weight: 700; color: ${K.red}; border-top: 1px solid ${K.line};">${ic('block', 14, K.red)}${L('Engelle', 'Block')}</div></div>` : '';
   return phone(`
-    ${scard('padding: 7px;', row(`<div style="width: 36px;">${ph(36, RENK.mor, K.tint, 6)}</div>${col(`${t('iPhone 14 Pro 256 GB', 11, 700)}${t(L('35.000 TL', '35,000 TL'), 10, 700, K.navy)}`, 1, 'flex: 1;')}${t(L('İlanı gör ›', 'View listing ›'), 10, 700, K.navy)}`, 8))}
+    ${scard('padding: 7px;', row(`<div style="width: 36px;">${ph(36, RENK.mor, K.tint, 6)}</div>${col(`${t('iPhone 14 Pro 256 GB', 11, 700)}${t(L('35.000&nbsp;TL', '35,000&nbsp;TL'), 10, 700, K.navy)}`, 1, 'flex: 1;')}${t(L('İlanı gör ›', 'View listing ›'), 10, 700, K.navy)}`, 8))}
     <div style="align-self: center;">${t(L('Bugün', 'Today'), 10, 700, K.mut)}</div>
-    ${b(false, L("Merhaba, telefonu yarın 15:00'te görebilir miyiz? Teklifimiz 36.800 TL.", 'Hi, could we see the phone tomorrow at 15:00? Our offer is 36,800 TL.'))}
+    ${b(false, L("Merhaba, telefonu yarın 15:00'te görebilir miyiz? Teklifimiz 36.800&nbsp;TL.", 'Hi, could we see the phone tomorrow at 15:00? Our offer is 36,800&nbsp;TL.'))}
     ${b(true, `${L('Olur. Pil sağlığı ekranı:', 'Sure. Battery health screen:')}<div style="margin-top: 6px; width: 120px; height: 72px; border-radius: 8px; background: #2A3142; display: flex; align-items: center; justify-content: center; gap: 6px;">${ic('battery', 18, '#8FE3A8')}<span style="font-size: 20px; font-weight: 800;">${L('%91', '91%')}</span></div>`)}
     ${b(false, L('Tamamdır, bekliyoruz.', 'Great, see you then.'))}
   `, {
@@ -253,19 +255,19 @@ S.mesajlar = () => {
 };
 
 S.sikayet = () => phone('', {
-  title: L('Şikayet et', 'Report'), back: true, bg: K.bg,
+  title: L('Şikâyet et', 'Report'), back: true, bg: K.bg,
   over: sheet(`
-    ${t(L('Şikayet nedeni', 'Reason for reporting'), 16, 800)}
-    ${[L('Sahte/Yanıltıcı İlan', 'Fake/Misleading Listing'), L('Uygunsuz İçerik', 'Inappropriate Content'), 'Spam', L('Fiyat Manipülasyonu', 'Price Manipulation'), L('Çalıntı Telefon Şüphesi', 'Suspected Stolen Phone')].map((r, i) => row(`<span style="width: 16px; height: 16px; border-radius: 8px; box-shadow: inset 0 0 0 ${i === 4 ? 5 : 1.5}px ${i === 4 ? K.org : K.fld};"></span>${t(r, 12, i === 4 ? 800 : 600)}`, 10, `padding: 6px 0;`)).join('')}
+    ${t(L('Şikâyet sebebi', 'Reason for reporting'), 16, 800)}
+    ${[L('Sahte/Yanıltıcı İlan', 'Fake/Misleading Listing'), L('Uygunsuz İçerik', 'Inappropriate Content'), 'Spam', L('Fiyat Manipülasyonu', 'Price Manipulation'), L('Çalıntı veya Klon Telefon Şüphesi', 'Suspected Stolen or Cloned Phone')].map((r, i) => row(`<span style="width: 16px; height: 16px; border-radius: 8px; box-shadow: inset 0 0 0 ${i === 4 ? 5 : 1.5}px ${i === 4 ? K.org : K.fld};"></span>${t(r, 12, i === 4 ? 800 : 600)}`, 10, `padding: 6px 0;`)).join('')}
     <div style="border-radius: 10px; box-shadow: inset 0 0 0 1.5px ${K.fld}; padding: 9px 10px; font-size: 11px; color: ${K.mut}; height: 48px; box-sizing: border-box;">${L('Açıklama (isteğe bağlı)', 'Details (optional)')}</div>
-    ${cbtn(L('Gönder', 'Send'), 'org', 'padding: 11px; font-size: 13px;')}
+    ${cbtn(L('Şikâyet gönder', 'Send report'), 'org', 'padding: 11px; font-size: 13px;')}
   `, 110)
 });
 
 S.magazalar = () => {
-  const mc = (n, i, p, c, loc, adet, sure) => `<div style="background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 0 ${K.line};"><div style="height: 54px; background: linear-gradient(135deg, ${K.navy}, #3949AB); position: relative;"><span style="position: absolute; left: 8px; top: 8px;">${tag(sure, 'rgba(255,255,255,0.92)', K.navy)}</span></div><div style="padding: 0 10px 10px; display: flex; gap: 8px; align-items: flex-end; margin-top: -16px;">${av(i, 36, '#FFFFFF', K.navy)}${col(`${t(n, 12, 800)}${row(p ? `${stars(Math.round(p), 9, K.org, K.fld)}${t(L(`${String(p).replace('.', ',')} · ${c} değerlendirme`, `${p} · ${c} reviews`), 9, 600, K.mut)}` : t(L('Henüz puan yok', 'No ratings yet'), 9, 600, K.mut), 3)}`, 1, 'flex: 1; min-width: 0;')}</div><div style="display: flex; justify-content: space-between; padding: 0 10px 10px; font-size: 10px; color: ${K.sub}; font-weight: 600;"><span style="display: inline-flex; gap: 3px; align-items: center;">${ic('pin', 11, K.sub)}${loc}</span><span>${L(`${adet} ilan`, `${adet} listings`)}</span></div></div>`;
+  const mc = (n, i, p, c, loc, adet, sure) => `<div style="background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 0 ${K.line};"><div style="height: 44px; background: linear-gradient(135deg, ${K.navy}, #3949AB); position: relative;"><span style="position: absolute; left: 8px; top: 8px;">${tag(sure, 'rgba(255,255,255,0.92)', K.navy)}</span></div><div style="padding: 0 10px 10px; display: flex; gap: 8px; align-items: flex-start; margin-top: -16px; position: relative;">${av(i, 36, '#FFFFFF', K.navy)}${col(`${t(n, 12, 800)}${row(p ? `${stars(Math.round(p), 9, K.org, K.fld)}${t(L(`${String(p).replace('.', ',')} · ${c} değerlendirme`, `${p} · ${c} reviews`), 9, 600, K.mut)}` : t(L('Henüz puan yok', 'No ratings yet'), 9, 600, K.mut), 3)}`, 1, 'flex: 1; min-width: 0; padding-top: 20px;')}</div><div style="display: flex; justify-content: space-between; padding: 0 10px 10px; font-size: 10px; color: ${K.sub}; font-weight: 600;"><span style="display: inline-flex; gap: 3px; align-items: center;">${ic('pin', 11, K.sub)}${loc}</span><span>${L(`${adet} ilan`, `${adet} listings`)}</span></div></div>`;
   return phone(`
-    <div style="display: flex; align-items: center; gap: 8px; height: 34px; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px ${K.fld}; padding: 0 10px;">${ic('search', 14, K.mut)}${t(L('Mağaza veya şehir ara', 'Search stores or cities'), 11, 500, K.mut)}</div>
+    <div style="display: flex; align-items: center; gap: 8px; height: 34px; flex-shrink: 0; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px ${K.fld}; padding: 0 10px;">${ic('search', 14, K.mut)}${t(L('Mağaza veya şehir ara', 'Search stores or cities'), 11, 500, K.mut)}</div>
     ${row(pill(L('En yüksek puan', 'Top rated'), true) + pill(L('En çok ilan', 'Most listings')) + pill('A–Z'), 4)}
     ${row(pill(`${ic('pin', 10, K.ink)}${L('Şehrim: İstanbul', 'My city: İstanbul')}`) + pill(L('Tüm şehirler', 'All cities'), true), 4)}
     ${mc('Üsküdar GSM', 'ÜG', 4.9, 37, 'İstanbul · Üsküdar', 42, L("3 aydır ONCEP'te", '3 months on ONCEP'))}
@@ -279,7 +281,7 @@ S.magazaSayfa = () => {
   const rv = (n, s, x, d) => col(`${row(t(n, 11, 800, K.ink, 'flex: 1;') + t(d, 9, 600, K.mut), 4)}${stars(s, 10, K.org, K.fld)}${t(x, 11, 500, K.sub, 'line-height: 1.4;')}`, 3, `padding: 8px 0; border-top: 1px solid ${K.line};`);
   return phone(`
     <div style="margin: -12px -12px 0; height: 70px; background: linear-gradient(135deg, ${K.navy}, #3949AB);"></div>
-    <div style="display: flex; gap: 10px; align-items: flex-end; margin-top: -34px;">${av('ÜG', 50, '#FFFFFF', K.navy)}${col(`${t('Üsküdar GSM', 15, 800)}${t(L('12 Mart 2026 tarihinden beri üye', 'Member since March 12, 2026'), 9, 600, K.mut)}`, 1)}</div>
+    <div style="display: flex; gap: 10px; align-items: flex-end; margin-top: -24px;">${av('ÜG', 50, '#FFFFFF', K.navy)}${col(`${t('Üsküdar GSM', 15, 800)}${t(L('12 Mart 2026 tarihinden beri üye', 'Member since 12 March 2026'), 9, 600, K.mut)}`, 1)}</div>
     ${grid(2, cbtn(`${ic('msg', 13, '#FFFFFF')}${L('Mesaj gönder', 'Send message')}`, 'navy', 'padding: 8px;') + cbtn(`${ic('call', 13, K.navy)}${L('Ara', 'Call')}`, 'out', 'padding: 8px;'), 6)}
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid ${K.line};">${[L('İlanlar', 'Listings'), L('Yorumlar', 'Reviews'), L('Hakkında', 'About')].map((s, i) => `<span style="text-align: center; padding: 7px; font-size: 11px; font-weight: 800; ${i === 1 ? `color: ${K.navy}; box-shadow: inset 0 -2px 0 ${K.org};` : `color: ${K.mut};`}">${s}</span>`).join('')}</div>
     ${row(col(`${t(L('4,9', '4.9'), 28, 800)}${stars(5, 9, K.org, K.fld)}${t(L('37 değerlendirme', '37 reviews'), 9, 600, K.mut)}`, 2) + col(bars, 4, 'flex: 1;'), 12)}
@@ -292,15 +294,15 @@ S.yorum = () => phone(`
   ${col(`${t(L('Bu mağazayı nasıl buldun?', 'How was this store?'), 17, 800, K.ink, 'text-align: center;')}${t('Üsküdar GSM', 12, 600, K.mut, 'text-align: center;')}`, 4, 'padding-top: 10px;')}
   <div style="display: flex; justify-content: center; gap: 4px;">${stars(5, 32, K.org, K.fld)}</div>
   ${t(L('Mükemmel', 'Excellent'), 13, 800, K.org, 'text-align: center;')}
-  <div style="border-radius: 12px; box-shadow: inset 0 0 0 1.5px ${K.fld}; background: #FFFFFF; padding: 10px; font-size: 12px; line-height: 1.45; height: 110px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;"><span>${L('Teklifleri hızlıydı, telefonu dükkanda baştan sona test ettik.', 'Quick offers, and we tested the phone end to end in the shop.')}</span><span style="align-self: flex-end; font-size: 9px; color: ${K.mut}; font-weight: 700;">${L('62 / 500', '61 / 500')}</span></div>
+  <div style="border-radius: 12px; box-shadow: inset 0 0 0 1.5px ${K.fld}; background: #FFFFFF; padding: 10px; font-size: 12px; line-height: 1.45; height: 110px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;"><span>${L('Teklifleri hızlıydı, telefonu dükkânda baştan sona test ettik.', 'Quick offers, and we tested the phone end to end in the store.')}</span><span style="align-self: flex-end; font-size: 9px; color: ${K.mut}; font-weight: 700;">62 / 500</span></div>
   ${t(L('Her mağazaya bir yorum yazabilirsin; yenisi eskisinin yerine geçer.', 'You can write one review per store; a new one replaces the old.'), 10, 500, K.mut, 'line-height: 1.4;')}
   ${cbtn(L('Yorumu Gönder', 'Send Review'), 'org', 'padding: 12px; font-size: 13px; margin-top: auto;')}
-`, { title: L('Değerlendir', 'Review'), back: true });
+`, { title: L('Değerlendirme', 'Review'), back: true });
 
 S.ayarlar = () => {
   const r = (i, a, right = '', c = K.ink) => row(`<span style="width: 28px; height: 28px; border-radius: 8px; background: ${c === K.red ? K.redT : K.tint}; display: flex; align-items: center; justify-content: center;">${ic(i, 14, c === K.red ? K.red : K.navy)}</span>${t(a, 12, 700, c, 'flex: 1;')}${right || ic('chev', 13, K.mut)}`, 10, `padding: 8px 0; border-bottom: 1px solid ${K.line};`);
   return phone(`
-    <div style="display: flex; gap: 8px; align-items: center; background: #FFF3E6; border-radius: 10px; padding: 9px 10px;">${ic('mail', 15, K.org)}${t(L('E-posta adresini doğrulamadın.', "Your email address isn't verified."), 11, 700, K.ink, 'flex: 1;')}${t(L('Doğrula', 'Verify'), 11, 800, K.org)}</div>
+    <div style="display: flex; gap: 8px; align-items: center; background: #FFF3E6; border-radius: 10px; padding: 9px 10px;">${ic('mail', 15, K.org)}${t(L('E-posta adresini doğrulamadın.', 'Your email address isn’t verified.'), 11, 700, K.ink, 'flex: 1;')}${t(L('Doğrula', 'Verify'), 11, 800, K.org)}</div>
     ${lab(L('HESAP', 'ACCOUNT'))}
     ${scard('padding: 2px 12px;', r('mail', L('E-posta adresi', 'Email address'), tag(L('Doğrulanmadı', 'Not verified'), '#FFF3E6', K.org)) + r('lock', L('Şifre değiştir', 'Change password')) + r('block', L('Engellenenler', 'Blocked accounts')))}
     ${lab(L('BİLDİRİM VE YASAL', 'NOTIFICATIONS AND LEGAL'))}
@@ -310,9 +312,9 @@ S.ayarlar = () => {
 };
 
 S.magazaKesfet = () => {
-  const u = (n, who, p, c) => scard('padding: 8px;', row(`<div style="width: 58px;">${ph(58, c, K.tint, 8)}</div>${col(`${t(n, 12, 800)}${t(who, 10, 600, K.mut)}${row(t(L('Fiyat', 'Price'), 9, 700, K.mut) + t(`${p} TL`, 12, 800, K.org), 4)}`, 2, 'flex: 1; min-width: 0;')}${ic('heart', 15, K.navy)}`, 9));
+  const u = (n, who, p, c) => scard('padding: 8px;', row(`<div style="width: 58px;">${ph(58, c, K.tint, 8)}</div>${col(`${t(n, 12, 800)}${t(who, 10, 600, K.mut)}${row(t(L('Fiyat', 'Price'), 9, 700, K.mut) + t(`${p}&nbsp;TL`, 12, 800, K.org), 4)}`, 2, 'flex: 1; min-width: 0;')}${ic('heart', 15, K.navy)}`, 9));
   return phone(`
-    <div style="display: flex; align-items: center; gap: 8px; height: 34px; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px ${K.fld}; padding: 0 10px;">${ic('search', 14, K.mut)}${t(L('Marka, model veya kullanıcı ara', 'Search brand, model or user'), 11, 500, K.mut)}</div>
+    <div style="display: flex; align-items: center; gap: 8px; height: 34px; flex-shrink: 0; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px ${K.fld}; padding: 0 10px;">${ic('search', 14, K.mut)}${t(L('Marka, model veya başlık ara', 'Search brand, model or title'), 11, 500, K.mut)}</div>
     <div style="display: flex; gap: 6px;">${cbtn(`${ic('sliders', 13, '#FFFFFF')}${L('Filtrele', 'Filter')}`, 'navy', 'flex: 1; padding: 7px;')}${cbtn(`${ic('sort', 13, K.navy)}${L('Sırala', 'Sort')}`, 'out', 'flex: 1; padding: 7px;')}</div>
     ${u('iPhone 14 Pro 256 GB', 'Ahmet Y. · Üsküdar', L('35.000', '35,000'), RENK.mor)}
     ${u('Galaxy S23 128 GB', 'Elif D. · Kadıköy', L('22.000', '22,000'), RENK.krem)}
@@ -322,7 +324,7 @@ S.magazaKesfet = () => {
 };
 
 S.teklifVer = () => phone(`
-  ${scard('', row(`<div style="width: 50px;">${ph(50, RENK.mor)}</div>${col(`${t('iPhone 14 Pro 256 GB', 12, 800)}${t('Ahmet Y. · Üsküdar', 10, 600, K.mut)}${row(t(L('Fiyat', 'Price'), 9, 700, K.mut) + t(L('35.000 TL', '35,000 TL'), 12, 800, K.org), 4)}`, 2)}`, 10))}
+  ${scard('', row(`<div style="width: 50px;">${ph(50, RENK.mor)}</div>${col(`${t('iPhone 14 Pro 256 GB', 12, 800)}${t('Ahmet Y. · Üsküdar', 10, 600, K.mut)}${row(t(L('Fiyat', 'Price'), 9, 700, K.mut) + t(L('35.000&nbsp;TL', '35,000&nbsp;TL'), 12, 800, K.org), 4)}`, 2)}`, 10))}
   ${scard('', col(`${lab(L('SATICI VE KONUM', 'SELLER AND LOCATION'), K.ink)}${t('Ahmet Y. · İstanbul / Üsküdar', 11, 600, K.sub)}`, 4))}
 `, {
   title: L('Kullanıcı İlanı', 'User Listing'), back: true,
@@ -343,7 +345,7 @@ S.magazaProfil = () => {
     ${grid(3, st(L('Aktif İlan', 'Active'), '18') + st(L('Satılan', 'Sold'), '64') + st(L('Görüntülenme', 'Views'), L('3.240', '3,240')), 6)}
     ${lab(L('MAĞAZA İLANLARIM', 'MY STORE LISTINGS'))}
     ${grid(4, [L('Aktif', 'Active'), L('Beklemede', 'Pending'), L('Pasif', 'Inactive'), L('Satılan', 'Sold')].map((s, i) => `<span style="text-align: center; padding: 6px 2px; border-radius: 8px; font-size: 9px; font-weight: 800; ${i === 0 ? `background: ${K.navy}; color: #FFFFFF;` : `background: #FFFFFF; color: ${K.sub}; box-shadow: inset 0 0 0 1px ${K.fld};`}">${s}</span>`).join(''), 4)}
-    ${scard('padding: 2px 12px;', m('tag', L('Verdiğim Teklifler', 'Offers I Made'), L('6 açık', '6 open')) + m('heart', L('Takip Ettiklerim', 'Following'), '11') + m('star', L('Yorumlar', 'Reviews')) + m('eye', L('Mağaza sayfam', 'My store page')))}
+    ${scard('padding: 2px 12px;', m('tag', L('Verdiğim Teklifler', 'Offers I Made'), L('6 açık', '6 open')) + m('heart', L('Favorilerim', 'Favorites'), '11') + m('star', L('Yorumlar', 'Reviews')) + m('eye', L('Mağaza sayfam', 'My store page')))}
     ${cbtn(`${ic('plus', 14, '#FFFFFF')}${L('Yeni ilan', 'New listing')}`, 'org', 'padding: 10px;')}
   `, { title: L('Mağaza Profilim', 'My Store Profile'), nav: navS(3), gap: 9 });
 };
@@ -360,10 +362,10 @@ const dukkan = (n, p, adet, ilce, renkler, m) => `<div style="background: #FFFFF
 S.vitrin = () => {
   const sl = (s) => t(s, 9, 700, K.mut, 'white-space: nowrap; overflow: hidden; text-overflow: ellipsis;');
   return phone(`
-    <div style="display: flex; align-items: center; gap: 8px; height: 36px; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px ${K.fld}; padding: 0 10px;">${ic('search', 14, K.mut)}${t(L('Marka, model veya mağaza ara', 'Search brand, model or store'), 11, 500, K.mut)}</div>
+    <div style="display: flex; align-items: center; gap: 8px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px ${K.fld}; padding: 0 10px;">${ic('search', 14, K.mut)}${t(L('Marka, model veya mağaza ara', 'Search brand, model or store'), 11, 500, K.mut)}</div>
     <div style="display: flex; gap: 6px;">${cbtn(`${ic('sliders', 13, '#FFFFFF')}${L('Filtrele · 2', 'Filter · 2')}`, 'navy', 'flex: 1; padding: 7px;')}${cbtn(`${ic('sort', 13, K.navy)}${L('Sırala', 'Sort')}`, 'out', 'flex: 1; padding: 7px;')}</div>
     ${wrap(pill('İstanbul ×', true, 'padding: 4px 8px; font-size: 10px;') + pill(L('Değişensiz ×', 'No replaced parts ×'), true, 'padding: 4px 8px; font-size: 10px;'), 4)}
-    ${grid(2, minicard('iPhone 14 Pro', L('36.500 TL', '36,500 TL'), RENK.mor, sl('Üsküdar GSM · Üsküdar')) + minicard('iPhone 13', L('24.500 TL', '24,500 TL'), RENK.gece, sl('Kadıköy Cep · Kadıköy')) + minicard('Galaxy S23', L('27.900 TL', '27,900 TL'), RENK.krem, sl('Şişli Telekom · Şişli')) + minicard('iPhone 15', L('38.900 TL', '38,900 TL'), RENK.yesil, sl('Beşiktaş Mobil · Beşiktaş')), 8)}
+    ${grid(2, minicard('iPhone 14 Pro', L('36.500&nbsp;TL', '36,500&nbsp;TL'), RENK.mor, sl('Üsküdar GSM')) + minicard('iPhone 13', L('24.500&nbsp;TL', '24,500&nbsp;TL'), RENK.gece, sl('Kadıköy Cep')) + minicard('Galaxy S23', L('27.900&nbsp;TL', '27,900&nbsp;TL'), RENK.krem, sl('Şişli Telekom')) + minicard('iPhone 15', L('38.900&nbsp;TL', '38,900&nbsp;TL'), RENK.yesil, sl('Beşiktaş Mobil')), 8)}
   `, { title: `<span style="color: ${K.navy};">ON</span><span style="color: ${K.org};">CEP</span>`, act: ic('bell', 18, K.ink), nav: navU(0) });
 };
 
