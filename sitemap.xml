@@ -5,59 +5,69 @@
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://oncep.com.tr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oncep.com.tr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oncep.com.tr/"/>
   </url>
   <url>
     <loc>https://oncep.com.tr/gizlilik</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://oncep.com.tr/gizlilik"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oncep.com.tr/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oncep.com.tr/gizlilik"/>
   </url>
   <url>
     <loc>https://oncep.com.tr/kullanim-sartlari</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://oncep.com.tr/kullanim-sartlari"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oncep.com.tr/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oncep.com.tr/kullanim-sartlari"/>
   </url>
   <url>
     <loc>https://oncep.com.tr/kvkk</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://oncep.com.tr/kvkk"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oncep.com.tr/en/kvkk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oncep.com.tr/kvkk"/>
   </url>
   <url>
     <loc>https://oncep.com.tr/hesap-silme</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://oncep.com.tr/hesap-silme"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oncep.com.tr/en/delete-account"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oncep.com.tr/hesap-silme"/>
   </url>
   <url>
     <loc>https://oncep.com.tr/en/</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://oncep.com.tr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oncep.com.tr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oncep.com.tr/"/>
   </url>
   <url>
     <loc>https://oncep.com.tr/en/privacy</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://oncep.com.tr/gizlilik"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oncep.com.tr/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oncep.com.tr/gizlilik"/>
   </url>
   <url>
     <loc>https://oncep.com.tr/en/terms</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://oncep.com.tr/kullanim-sartlari"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oncep.com.tr/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oncep.com.tr/kullanim-sartlari"/>
   </url>
   <url>
     <loc>https://oncep.com.tr/en/kvkk</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://oncep.com.tr/kvkk"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oncep.com.tr/en/kvkk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oncep.com.tr/kvkk"/>
   </url>
   <url>
     <loc>https://oncep.com.tr/en/delete-account</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://oncep.com.tr/hesap-silme"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oncep.com.tr/en/delete-account"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oncep.com.tr/hesap-silme"/>
   </url>
 </urlset>

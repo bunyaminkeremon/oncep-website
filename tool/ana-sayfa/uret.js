@@ -44,7 +44,31 @@ function modelSirasi(modeller) {
   const sayi = (m) => { const e = m.match(/\d+/); return e ? +e[0] : 0; };
   const gruplar = new Map();
   for (const m of modeller) { const s = seri(m); if (!gruplar.has(s)) gruplar.set(s, []); gruplar.get(s).push(m); }
-  return [...gruplar.values()].flatMap((g) => g.sort((a, b) => (sayi(b) - sayi(a)) || b.localeCompare(a)));
+  const sirali = [...gruplar.values()].flatMap((g) => g.sort((a, b) => (sayi(b) - sayi(a)) || b.localeCompare(a)));
+  // Adında sayı olmayan model kendi serisi sayılıp listenin sonuna düşüyordu
+  // (iPhone Air, SE'lerin arkasında). Ailesinin hemen arkasına alınıyor.
+  for (const [model, aile] of Object.entries(AILE)) {
+    const i = sirali.indexOf(model);
+    if (i < 0) continue;
+    sirali.splice(i, 1);
+    let son = -1;
+    sirali.forEach((m, j) => { if (m === aile || m.startsWith(aile + ' ')) son = j; });
+    sirali.splice(son < 0 ? sirali.length : son + 1, 0, model);
+  }
+  return sirali;
+}
+const AILE = { 'iPhone Air': 'iPhone 17' };
+
+// Model adının sayfada görünen hali. Fiyat tablosundaki ad (option değeri ve
+// tablo anahtarı) değişmiyor; İngilizce sayfada "(3. Nesil)" →
+// "(3rd generation)". Aynı işlev BETIK'te de kullanılıyor (model listesi
+// marka değişince betikle yeniden doldurulur).
+function modelAdi(m, dil) {
+  if (dil !== 'en') return m;
+  return m.replace(/\((\d+)\. Nesil\)/, function (_, n) {
+    var s = +n % 100 >= 11 && +n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[+n % 10] || 'th';
+    return '(' + n + s + ' generation)';
+  });
 }
 
 const KATALOG = Object.entries(VERI.fiyatlar).map(([marka, modeller]) => [
@@ -59,7 +83,7 @@ const YASAL = () => L(
   { gizlilik: '/gizlilik', sartlar: '/kullanim-sartlari', kvkk: '/kvkk', silme: '/hesap-silme' },
   { gizlilik: '/en/privacy', sartlar: '/en/terms', kvkk: '/en/kvkk', silme: '/en/delete-account' },
 );
-const dilDugmesi = () => `<nav class="dil" aria-label="Dil / Language"><a href="/" hreflang="tr" lang="tr"${L(' aria-current="true"', '')}>TR</a><a href="/en/" hreflang="en" lang="en"${L('', ' aria-current="true"')}>EN</a></nav>`;
+const dilDugmesi = () => `<nav class="dil" aria-label="Dil / Language"><a href="/" hreflang="tr" lang="tr" aria-label="Türkçe"${L(' aria-current="true"', '')}>TR</a><a href="/en/" hreflang="en" lang="en" aria-label="English"${L('', ' aria-current="true"')}>EN</a></nav>`;
 
 // Çizelgede iki taraf aynı ölçekte: satış bandı alışın solunda durur.
 function olcek(s) {
@@ -101,7 +125,7 @@ function ust() {
 }
 
 function acilisTel() {
-  const off = (n, s, a, top) => `<div style="background: #FFFFFF; ${top ? `border: 2px solid ${K.org};` : ''} border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;"><div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-weight: 600; font-size: 15px;">${n}</span><span style="font-size: 12px; color: ${K.mut};">${L('Onaylı', 'Verified')} · ★ ${L(s, s.replace(',', '.'))}</span></div><span style="font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; ${top ? `color: ${K.org};` : ''}">${L(a, a.replace('.', ','))} TL</span></div>`;
+  const off = (n, s, a, top) => `<div style="background: #FFFFFF; ${top ? `border: 2px solid ${K.org};` : ''} border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;"><div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-weight: 600; font-size: 15px;">${n}</span><span style="font-size: 12px; color: ${K.mut};">${L('Onaylı', 'Verified')} · ★ ${L(s, s.replace(',', '.'))}</span></div><span style="font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; ${top ? `color: ${K.org};` : ''}">${L(a, a.replace('.', ','))}&nbsp;TL</span></div>`;
   return `<div style="width: 340px; height: 680px; box-sizing: border-box; border-radius: 48px; background: ${K.frame}; padding: 12px; flex-shrink: 0; font-family: 'Onest', system-ui, sans-serif; color: ${K.ink};"><div style="width: 100%; height: 100%; border-radius: 38px; background: ${K.bg}; overflow: hidden; display: flex; flex-direction: column;">
     <div style="background: ${K.navy}; color: #FFFFFF; padding: 40px 22px 22px; display: flex; flex-direction: column; gap: 6px;"><div style="font-size: 13px; opacity: 0.75;">iPhone 14 Pro · 256 GB · Kadıköy</div><div style="font-size: 22px; font-weight: 700;">${L('Gelen teklifler', 'Offers received')}</div></div>
     <div style="padding: 16px; display: flex; flex-direction: column; gap: 10px;">${off('Üsküdar GSM', '4,9', '36.800', true)}${off('Şişli Telekom', '4,7', '34.200')}${off('Beşiktaş Mobil', '4,8', '33.900')}${off('Kadıköy Cep', '4,6', '32.500')}<div style="margin-top: 6px; background: ${K.org}; color: #FFFFFF; text-align: center; border-radius: 14px; padding: 14px; font-weight: 600; font-size: 16px;">${L('En iyi teklifi kabul et', 'Accept the best offer')}</div><div style="text-align: center; font-size: 11px; color: #8A91AA;">${L('Örnek ekran', 'Sample screen')}</div></div>
@@ -115,10 +139,10 @@ function acilis() {
     <div class="acilis-metin">
       <div class="ust-yazi">${L('İKİNCİ EL TELEFON', 'SECOND-HAND PHONES')}</div>
       <h1>${L('Telefonunu sat, <br class="genis">mağazalar teklif versin.', 'Sell your phone, <br class="genis">let stores make offers.')}</h1>
-      <p class="ozet">${L('İlanını koy. Şehrindeki onaylı telefoncular teklif versin. Teklifleri yan yana gör, en iyisini seç, mağazada elden teslim et.', 'Post your listing. Verified phone shops in your city make offers. Compare them side by side, pick the best one and hand the phone over in person at the store.')}</p>
+      <p class="ozet">${L('İlanını koy. Şehrindeki onaylı telefoncular teklif versin. Teklifleri yan yana gör, en iyisini seç, mağazada elden teslim et.', 'Post your listing. Verified phone stores in your city make offers. Compare them side by side, pick the best one and hand the phone over in person at the store.')}</p>
       <div class="dugmeler"><a class="dugme turuncu" href="#indir">${L('Uygulamayı indir', 'Download the app')}</a><a class="dugme acik" href="#magaza">${L('Mağazam var', 'I have a store')}</a></div>
       <div class="sayilar">${L('<div><b>0 TL</b>komisyon</div><div><b>Kargo yok</b>elden teslim</div><div><b>30 gün</b>ilan yayında</div>', '<div><b>0 TL</b>commission</div><div><b>No shipping</b>hand over in person</div><div><b>30 days</b>listing stays live</div>')}</div>
-      <div class="kisayollar">${kisayol('#hesap', L('Gerçek değerini öğren', 'Find its real value'), L('Hemen hesapla', 'Calculate now'), 'calc')}${kisayol('#gez', L('Mağazaları gez', 'Browse stores'), L('Bütün vitrinler tek ekranda', 'Every shop window on one screen'), 'store')}</div>
+      <div class="kisayollar">${kisayol('#hesap', L('Gerçek değerini öğren', 'Find your phone’s real value'), L('Hemen hesapla', 'Calculate now'), 'calc')}${kisayol('#gez', L('Mağazaları gez', 'Browse stores'), L('Bütün vitrinler tek ekranda', 'Every storefront on one screen'), 'store')}</div>
     </div>
     <div class="acilis-tel" aria-hidden="true">${acilisTel()}</div>
   </div>
@@ -129,7 +153,7 @@ function hesap() {
   const adim = (n, a, b) => `<li><span class="adim-no">${n}</span><span><b>${a}</b>${b}</span></li>`;
   const secenek = (arr, secili) => arr.map(([v, s]) => `<option value="${v}"${v === secili ? ' selected' : ''}>${s}</option>`).join('');
   const markalar = KATALOG.map(([m]) => [m, m]);
-  const modeller = KATALOG.find(([m]) => m === BASLANGIC.marka)[1].map(([m]) => [m, m]);
+  const modeller = KATALOG.find(([m]) => m === BASLANGIC.marka)[1].map(([m]) => [m, modelAdi(m, L('tr', 'en'))]);
   const depolar = Object.keys(VERI.fiyatlar[BASLANGIC.marka][BASLANGIC.model]).map((d) => [d, d]);
   const seg = (ad, baslik, secili) => `<fieldset class="seg-alan"><legend>${baslik}</legend><div class="seg">${L(['Kötü', 'Orta', 'İyi', 'Çok iyi', 'Mükemmel'], ['Poor', 'Fair', 'Good', 'Very good', 'Excellent']).map((s, i) => `<label><input type="radio" name="${ad}" value="${i + 1}"${i + 1 === secili ? ' checked' : ''}><span>${s}</span></label>`).join('')}</div></fieldset>`;
   const taraf = (sinif, baslik, s, o) => `<div class="taraf ${sinif}" data-taraf="${sinif}">
@@ -179,7 +203,7 @@ function hesap() {
       </div>
       <div class="pay">${ic('tag', 18, K.navy)}<span>${L('Aradaki fark mağazanın payı', 'The gap is the store’s margin')}: ~<b data-pay>${tl(ilkSonuc.al[1] - ilkSonuc.sat[1])}</b> TL</span></div>
       <div class="hesap-dugmeler">
-        <a class="dugme turuncu" href="#indir">${L('İndir, ilanını ver', 'Download and list it')}</a>
+        <a class="dugme turuncu" href="#indir">${L('İndir, ilanını ver', 'Download and post your listing')}</a>
         <a class="dugme cerceve" href="#al">${L('Satıştaki benzerlerine bak', 'See similar phones on sale')}</a>
         <a class="dugme cerceve" href="#gez">${L('Mağazaları gez', 'Browse stores')}</a>
       </div>
@@ -200,9 +224,9 @@ function gez() {
   <div class="kap">
     <div class="tur-metin">
       <div class="ust-yazi">${L('MAĞAZALARI GEZ', 'BROWSE STORES')}</div>
-      <h2>${L('Telefoncu telefoncu gezme. Bütün vitrinler cebinde.', 'Skip the shop-to-shop walk. Every shop window in your pocket.')}</h2>
-      <p class="giris-metin">${L('Şehrindeki onaylı telefoncuların satıştaki bütün telefonları tek ekranda. Dükkân dükkân dolaşmadan bak, beğendiğin için mağazaya git.', 'Every phone on sale at the verified phone shops in your city, on one screen. Look without walking from shop to shop, then go to the store for the one you like.')}</p>
-      ${maddeler(L(['Fiyatı, pil sağlığını, ekran ve kasa puanını evden karşılaştır', 'Şehrini ve ilçeni seç; o mağazaların bütün ilanları tek listede', 'Beğendiğin telefonu mağazaya yaz, sor, sonra git', 'Her mağazanın puanı ve yorumları ilanın altında'], ['Compare price, battery health and screen and body scores from home', 'Pick your city and district; all of those stores’ listings in one list', 'Message the store about the phone you like, ask, then go', 'Every store’s rating and reviews under the listing']))}
+      <h2>${L('Telefoncu telefoncu gezme. Bütün vitrinler cebinde.', 'Skip the store-to-store walk. Every storefront in your pocket.')}</h2>
+      <p class="giris-metin">${L('Şehrindeki onaylı telefoncuların satıştaki bütün telefonları tek ekranda. Dükkân dükkân dolaşmadan bak, beğendiğin için mağazaya git.', 'Every phone on sale at the verified phone stores in your city, on one screen. Look without walking from store to store, then go to the store for the one you like.')}</p>
+      ${maddeler(L(['Fiyatı, pil sağlığını, ekran ve kasa puanını evden karşılaştır', 'Şehrini ve ilçeni seç; o mağazaların bütün ilanları tek listede', 'Beğendiğin telefonu mağazaya yaz, sor, sonra git', 'Her mağazanın puanı ve yorumları ilanın altında'], ['Compare price, battery health, and screen and body scores from home', 'Pick your city and district; all of those stores’ listings in one list', 'Message the store about the phone you like, ask, then go', 'Every store’s rating and reviews under the listing']))}
       <div class="dugmeler"><a class="dugme turuncu" href="#al">${L('Vitrine göz at', 'Browse the listings')}</a><span class="not">${ic('user', 15, K.mut)}${L('Bakmak için hesap gerekmez', 'No account needed to browse')}</span></div>
     </div>
     <div class="gez-gorsel" aria-hidden="true">
@@ -236,19 +260,25 @@ function yasam() {
   return `<ol class="yasam">${d.map(([a, b], i) => `<li${i === 1 ? ' class="simdi"' : ''}><span class="no">${i + 1}</span><b>${a}</b><span>${b}</span></li>`).join('')}</ol>`;
 }
 
+// Uygulamadaki karşılaştırmanın bugünkü hali (comparison_screen.dart, 1.0.4):
+// "X daha iyi" hükmü ve "N kategoride önde" sayımı YOK; altta "Nerede önde"
+// kartı hangi telefonun hangi özellikte önde olduğunu sayar. Yüzde farkı
+// küçük olana göre ((büyük − küçük) / küçük); %5'in altı (kAnlamliFarkOrani)
+// berabere sayılır ve "Aradaki fark önemsiz" yazar, çubuk boyanmaz.
+// Ağırlıkta az olan iyi: "%19 daha az".
 function karsiKart() {
   const rows = L([
     ['EKRAN', 'Yenileme hızı', '60 Hz', '120 Hz', 50, 100, 'R', '%100 daha fazla'],
     ['PERFORMANS', 'RAM', '4 GB', '6 GB', 67, 100, 'R', '%50 daha fazla'],
-    ['PİL VE ŞARJ', 'Batarya', '3.227 mAh', '3.200 mAh', 100, 99, 'L', '%1 daha fazla'],
-    ['KAMERA', 'Ana kamera', '12 MP', '48 MP', 25, 100, 'R', '%300 daha fazla'],
-    ['DİĞER', 'Ağırlık', '173 g', '206 g', 84, 100, 'L', '%16 daha hafif'],
+    ['PİL VE ŞARJ', 'Batarya', '3.227 mAh', '3.200 mAh', 100, 99, '', 'Aradaki fark önemsiz'],
+    ['KAMERA', 'Arka kamera', '12 MP', '48 MP', 25, 100, 'R', '%300 daha fazla'],
+    ['DİĞER', 'Ağırlık', '173 g', '206 g', 84, 100, 'L', '%19 daha az'],
   ], [
     ['SCREEN', 'Refresh rate', '60 Hz', '120 Hz', 50, 100, 'R', '100% more'],
     ['PERFORMANCE', 'RAM', '4 GB', '6 GB', 67, 100, 'R', '50% more'],
-    ['BATTERY AND CHARGING', 'Battery', '3,227 mAh', '3,200 mAh', 100, 99, 'L', '1% more'],
+    ['BATTERY AND CHARGING', 'Battery', '3,227 mAh', '3,200 mAh', 100, 99, '', 'The difference is negligible'],
     ['CAMERA', 'Rear camera', '12 MP', '48 MP', 25, 100, 'R', '300% more'],
-    ['OTHER', 'Weight', '173 g', '206 g', 84, 100, 'L', '16% lighter'],
+    ['OTHER', 'Weight', '173 g', '206 g', 84, 100, 'L', '19% less'],
   ]);
   const bar = (v, lead, sag) => `<div class="olcu-cubuk${sag ? ' sag' : ''}"><i style="width: ${v}%;"${lead ? ' class="onde"' : ''}></i></div>`;
   const r = ([g, l, a, b, va, vb, lead, not]) => `<div class="olcu">
@@ -256,14 +286,15 @@ function karsiKart() {
         <div class="olcu-deger">
           <div class="olcu-sayi"><span${lead === 'L' ? ' class="onde-sol"' : ''}>${a}</span><span${lead === 'R' ? ' class="onde-sag"' : ''}>${b}</span></div>
           <div class="olcu-cubuklar">${bar(va, lead === 'L', false)}${bar(vb, lead === 'R', true)}</div>
-          <div class="olcu-not ${lead === 'L' ? 'sol' : 'sag'}">${not}</div>
+          <div class="olcu-not ${lead === 'L' ? 'sol' : lead === 'R' ? 'sag' : 'esit'}">${not}</div>
         </div>
       </div>`;
-  const taraf = (n, c, sag, s) => `<div class="vs-taraf${sag ? ' sag' : ''}"><div class="vs-foto">${pic(100, c, K.tint)}</div><div><b>${n}</b><small>${s}</small></div></div>`;
+  const onde = (taraf) => rows.filter((x) => x[6] === taraf).map((x) => x[1]).join(', ');
+  const taraf = (n, c, sag) => `<div class="vs-taraf${sag ? ' sag' : ''}"><div class="vs-foto">${pic(100, c, K.tint)}</div><div><b>${n}</b><small>Apple</small></div></div>`;
   return `<div class="karsi-kart" aria-label="${L('Örnek karşılaştırma: iPhone 13 ve iPhone 14 Pro', 'Sample comparison: iPhone 13 and iPhone 14 Pro')}">
-      <div class="vs-bas">${taraf('iPhone 13', RENK.gece, false, L('2 kategoride önde', 'Ahead in 2 categories'))}<span class="vs">VS</span>${taraf('iPhone 14 Pro', RENK.mor, true, L('3 kategoride önde', 'Ahead in 3 categories'))}</div>
+      <div class="vs-bas">${taraf('iPhone 13', RENK.gece, false)}<span class="vs">VS</span>${taraf('iPhone 14 Pro', RENK.mor, true)}</div>
       <div>${rows.map(r).join('')}</div>
-      <div class="kazanan"><b>${L('iPhone 14 Pro daha iyi', 'iPhone 14 Pro is better')}</b><span>${L('3 kategoride önde, 2 kategoride geride', 'Ahead in 3 categories, behind in 2')}</span></div>
+      <div class="nerede-onde"><b>${L('Nerede önde', 'Where each is ahead')}</b><p><span>iPhone 14 Pro:</span> ${onde('R')}</p><p><span>iPhone 13:</span> ${onde('L')}</p></div>
       <div class="ornek-not">${L('Örnek karşılaştırma', 'Sample comparison')}</div>
     </div>`;
 }
@@ -274,10 +305,10 @@ function karsiKart() {
 const PANELLER = () => [
   { id: 'sat', ad: L('Sat', 'Sell'), ikon: 'tag', baslik: L('İlanı koy, mağazalar teklif versin.', 'Post a listing, let stores make offers.'), alt: L('Dört adımda ilan: telefon bilgileri, cihaz durumu, foto ve fiyat, konum. Her ilan yayına girmeden incelenir.', 'A listing in four steps: phone details, condition, photos and price, location. Every listing is reviewed before it goes live.'), madde: L(['Beğenmediğin teklife karşı teklif ver', 'Birini kabul edince diğerleri kendiliğinden kapanır', 'Kargo yok, komisyon yok; mağazada elden teslim'], ['Counter an offer you don’t like', 'Accept one and the others close automatically', 'No shipping, no commission; hand it over in person at the store']), gorsel: [S.adim2(), S.ilanim(), S.karsi()], ek: yasam() },
   { id: 'al', ad: L('Al', 'Buy'), ikon: 'search', baslik: L('Süz, sırala, ayrıntısına bak.', 'Filter, sort, see the details.'), alt: L('Yalnızca onaylı mağazaların ilanları. Batarya yüzdesi, ekran ve kasa puanı her kartta.', 'Listings from verified stores only. Battery percentage and screen and body scores on every card.'), madde: L(['Marka, model, durum, fiyat, depolama, renk, şehir ve ilçe filtresi', 'Değişensiz ve garantili telefonları ayır', 'Bataryaya, ekran ve kasaya ya da fiyata göre sırala'], ['Filter by brand, model, condition, price, storage, color, city and district', 'Show only phones with no replaced parts or with warranty', 'Sort by battery, screen and body, or price']), gorsel: [S.kesfet(), S.filtre(), S.detay()] },
-  { id: 'karsilastir', ad: L('Karşılaştır', 'Compare'), ikon: 'compare', baslik: L('İki telefon, beş başlık, tek bakış.', 'Two phones, five categories, one glance.'), alt: L('Hangisi nerede önde, yüzde kaç fark var, çubuklarda görürsün.', 'See which one is ahead where, and by what percentage, on simple bars.'), madde: L(['Ekran, performans, pil ve şarj, kamera, diğer', 'Her ölçüde farkın yüzdesi', 'İlan sayfasından tek dokunuşla açılır'], ['Screen, performance, battery and charging, camera, other', 'The difference as a percentage for every spec', 'Opens with one tap from the listing page']), kart: karsiKart() },
-  { id: 'takip', ad: L('Takip', 'Follow'), ikon: 'bell', baslik: L('Fiyat düşünce haberin olsun.', 'Know when the price drops.'), alt: L('Favorine eklediğin ilanın fiyatını eklediğin günle karşılaştırırız. Satılırsa benzerlerini gösteririz.', 'We compare a favorite listing’s price with the day you saved it. If it sells, we show you similar ones.'), madde: L(['Son baktığın 20 ilan telefonunda saklanır', 'Hangi bildirimi alacağını sen seçersin', 'Bildirimler gün gün gruplanır, kaydırıp silersin'], ['The last 20 listings you viewed are kept on your phone', 'You choose which notifications you get', 'Notifications are grouped by day; swipe to delete']), gorsel: [S.favori(), S.bildirim(), S.bildirimAyar()] },
+  { id: 'karsilastir', ad: L('Karşılaştır', 'Compare'), ikon: 'compare', baslik: L('İki telefon, beş başlık, tek bakış.', 'Two phones, five categories, one glance.'), alt: L('Hangisi nerede önde, yüzde kaç fark var, çubuklarda görürsün.', 'See which one is ahead where, and by what percentage, on simple bars.'), madde: L(['Ekran, performans, pil ve şarj, kamera, diğer', "Her ölçüde farkın yüzdesi; %5'in altındaki fark önemsiz sayılır", 'İlan sayfasından tek dokunuşla açılır'], ['Screen, performance, battery and charging, camera, other', 'The difference as a percentage for every spec; under 5% counts as negligible', 'Opens with one tap from the listing page']), kart: karsiKart() },
+  { id: 'takip', ad: L('Takip', 'Follow'), ikon: 'bell', baslik: L('Fiyat düşünce haberin olsun.', 'Know when the price drops.'), alt: L('Favorine eklediğin ilanın fiyatını eklediğin günle karşılaştırırız. Satılırsa benzerlerini gösteririz.', 'We compare a favorite listing’s price with its price on the day you saved it. If it sells, we show you similar ones.'), madde: L(['Son baktığın 20 ilan telefonunda saklanır', 'Hangi bildirimi alacağını sen seçersin', 'Bildirimler gün gün gruplanır, kaydırıp silersin'], ['The last 20 listings you viewed are kept on your phone', 'You choose which notifications you get', 'Notifications are grouped by day; swipe to delete']), gorsel: [S.favori(), S.bildirim(), S.bildirimAyar()] },
   { id: 'mesaj', ad: L('Mesaj', 'Messages'), ikon: 'msg', baslik: L('Pazarlık uygulamada, numaran cebinde.', 'Haggle in the app, keep your number to yourself.'), alt: L('Mağazayla ilanın üstünden yazışırsın, fotoğraf atarsın. Rahatsız eden olursa şikâyet et ya da engelle.', 'Message the store about a listing and send photos. If someone bothers you, report or block them.'), madde: L(['Kullanıcılar birbirine değil, mağazalara yazar', 'Mağaza seni “Ahmet Y.” gibi adınla ve soyadının baş harfiyle görür', 'Okunmamış sohbetler en üstte'], ['Users message stores, not each other', 'The store sees your first name and last initial, like “Ahmet Y.”', 'Unread chats stay on top']), gorsel: [S.mesajlar(), S.sohbet(true), S.sikayet()] },
-  { id: 'magazalar', ad: L('Mağazalar', 'Stores'), ikon: 'store', baslik: L('Kimden aldığını bil.', 'Know who you’re buying from.'), alt: L("Her mağazanın puanı, yorumları, ilan sayısı ve ne zamandır ONCEP'te olduğu görünür.", 'Every store’s rating, reviews, number of listings and how long it has been on ONCEP are visible.'), madde: L(['Puana, ilan sayısına ya da A–Z sırala', "Kendi şehrindekileri ya da tüm Türkiye'yi gör", 'Alışverişten sonra mağazayı 1–5 yıldızla puanla'], ['Sort by rating, number of listings or A–Z', 'See stores in your city or all of Turkey', 'Rate the store 1–5 stars after your purchase']), gorsel: [S.magazalar(), S.magazaSayfa(), S.yorum()] },
+  { id: 'magazalar', ad: L('Mağazalar', 'Stores'), ikon: 'store', baslik: L('Kimden aldığını bil.', 'Know who you’re buying from.'), alt: L("Her mağazanın puanı, yorumları, ilan sayısı ve ne zamandır ONCEP'te olduğu görünür.", 'Every store’s rating, reviews, number of listings and how long it has been on ONCEP are visible.'), madde: L(["Puana, ilan sayısına ya da A–Z'ye göre sırala", "Kendi şehrindekileri ya da tüm Türkiye'yi gör", 'Yazıştığın ya da teklif aldığın mağazayı 1–5 yıldızla puanla'], ['Sort by rating, number of listings or A–Z', 'See stores in your city or all of Türkiye', 'Rate stores you’ve messaged or got offers from, 1–5 stars']), gorsel: [S.magazalar(), S.magazaSayfa(), S.yorum()] },
 ];
 
 function ozellikler() {
@@ -331,7 +362,7 @@ function guvenlik() {
         <p class="giris-metin">${L("Uygulamadaki Güvenli Alışveriş Rehberi'nin özeti. Hesabın da senin elinde: e-postanı doğrula, engelle, istersen hesabını sil.", 'A summary of the Safe Shopping Guide in the app. Your account is in your hands too: verify your email, block people, delete your account if you want.')}</p>
       </div>
       <div class="kurallar">${r.map(([i, a, b]) => `<div class="kural"><span class="kural-ikon">${ic(i, 22, K.navy)}</span><div><b>${a}</b><span>${b}</span></div></div>`).join('')}</div>
-      <div class="imei"><span class="imei-kod">*#06#</span><span>${L("Bu kodla IMEI'yi öğren, kutu ve faturadakiyle karşılaştır, e-Devlet'ten sorgula. ONCEP IMEI doğrulaması yapmaz.", 'Dial this code to see the IMEI, compare it with the box and invoice, and check it on e-Devlet (Turkey’s government portal). ONCEP does not verify IMEIs.')}</span></div>
+      <div class="imei"><span class="imei-kod">*#06#</span><span>${L("Bu kodla IMEI'yi öğren, kutu ve faturadakiyle karşılaştır, e-Devlet'ten sorgula. ONCEP IMEI doğrulaması yapmaz.", 'Dial this code to see the IMEI, compare it with the box and invoice, and check it on e-Devlet (Türkiye’s government portal). ONCEP does not verify IMEIs.')}</span></div>
       <div class="guvenceler">${g.map(([i, s]) => `<div>${ic(i, 18, K.org, 2.2)}<span>${s}</span></div>`).join('')}</div>
     </div>
     <div class="guv-tel" aria-hidden="true">${S.ayarlar()}</div>
@@ -346,8 +377,8 @@ function magazaIcin() {
         <p>${L("Başvurun incelenir, sonuç e-postayla gelir. Şu an ONCEP'te mağaza hesabı açmak ücretsizdir.", 'Your application is reviewed and the result arrives by email. Opening a store account on ONCEP is currently free.')}</p>
       </div>`;
   return tur('magaza', {
-    eb: L('MAĞAZALAR İÇİN', 'FOR STORES'), baslik: L('Telefoncuysan: ilanlar sana gelsin.', 'Run a phone shop? Let the listings come to you.'), koyu: true, sinif: 'koyu', ek,
-    alt: L('Kullanıcıların sattığı telefonları görürsün, teklifini yazarsın. Kendi ilanlarını da vitrine koyarsın.', 'See the phones users are selling and make your offer. Put your own listings in the shop window too.'),
+    eb: L('MAĞAZALAR İÇİN', 'FOR STORES'), baslik: L('Telefoncuysan: ilanlar sana gelsin.', 'Run a phone store? Let the listings come to you.'), koyu: true, sinif: 'koyu', ek,
+    alt: L('Kullanıcıların sattığı telefonları görürsün, teklifini yazarsın. Kendi ilanlarını da vitrine koyarsın.', 'See the phones users are selling and make your offer. Put your own listings on your storefront too.'),
     madde: L(['Kullanıcıyı “Ahmet Y.” olarak görürsün; ilçesi ve telefonun durumu yazılı', 'Karşı teklif gelirse kabul et ya da reddet', 'İlgini çeken ilanı kalple takip et, hazır olunca teklif ver'], ['You see the user as “Ahmet Y.”, with their district and the phone’s condition', 'Accept or decline a counteroffer', 'Follow a listing you like with the heart and make an offer when ready']),
     ekranlar: [S.magazaKesfet(), S.teklifVer(), S.magazaProfil()],
   });
@@ -389,8 +420,8 @@ function alt() {
   <div class="kap">
     <div class="alt-ust">
       <div class="alt-yazi">
-        <h2>${L('Satmadan önce gerçek değerini öğren. Almadan önce bütün vitrinleri gez.', 'Know the real value before you sell. Browse every shop window before you buy.')}</h2>
-        <p>${L("ONCEP Google Play ve App Store'da. Yenilikleri Instagram ve TikTok'ta duyuruyoruz.", 'ONCEP is on Google Play and the App Store. We announce what’s new on Instagram and TikTok. The app is available in Turkey.')}</p>
+        <h2>${L('Satmadan önce gerçek değerini öğren. Almadan önce bütün vitrinleri gez.', 'Know the real value before you sell. Browse every storefront before you buy.')}</h2>
+        <p>${L("ONCEP Google Play ve App Store'da. Yenilikleri Instagram ve TikTok'ta duyuruyoruz.", 'ONCEP is on Google Play and the App Store. We announce what’s new on Instagram and TikTok. The app is available in Türkiye.')}</p>
       </div>
       <div class="rozetler">
         <a class="rozet" href="https://play.google.com/store/apps/details?id=com.oncep.mobile" target="_blank" rel="noopener"><small>${indir}</small><b>Google Play</b></a>
@@ -610,9 +641,11 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 .olcu-cubuk.sag i.onde { background: var(--turuncu); }
 .olcu-not { font-size: 12px; font-weight: 700; color: var(--yesil); }
 .olcu-not.sag { text-align: right; }
-.kazanan { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--murekkep); color: #FFFFFF; border-radius: 14px; padding: 18px 24px; }
-.kazanan b { font-size: 24px; }
-.kazanan span { font-size: 15px; color: var(--lacivert-metin); }
+.olcu-not.esit { text-align: center; font-weight: 600; color: var(--soluk); }
+.nerede-onde { background: #EEF1FA; border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; }
+.nerede-onde b { font-size: 15px; color: var(--lacivert); }
+.nerede-onde p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--metin); }
+.nerede-onde p span { font-weight: 700; color: var(--murekkep); }
 .ornek-not { font-size: 12px; color: var(--soluk); text-align: right; }
 
 /* Sekmeli tanıtım */
@@ -726,7 +759,8 @@ a.rozet:hover { color: var(--lacivert); box-shadow: inset 0 0 0 2px var(--turunc
   .vs-bas { align-items: start; }
   .vs { align-self: center; }
   .vs-taraf, .vs-taraf.sag { flex-direction: column; text-align: center; }
-  .kazanan b { font-size: 20px; }
+  .vs-bas { gap: 12px; }
+  .vs-taraf b { font-size: 17px; white-space: nowrap; }
   .imei { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 640px) {
@@ -768,13 +802,15 @@ const BETIK = () => `
   var el = form.elements;
   var degerHesapla = ${degerHesapla.toString()};
   var bicim = function (n) { return n.toLocaleString('${L('tr-TR', 'en-US')}'); };
+  var modelAdi = ${modelAdi.toString()};
+  var adla = function (m) { return modelAdi(m, '${L('tr', 'en')}'); };
   function modelleri(marka) {
     for (var i = 0; i < veri.length; i++) if (veri[i][0] === marka) return veri[i][1];
     return [];
   }
-  function doldur(sec, liste, onceki) {
+  function doldur(sec, liste, onceki, ad) {
     sec.innerHTML = '';
-    liste.forEach(function (x) { sec.add(new Option(x, x, false, x === onceki)); });
+    liste.forEach(function (x) { sec.add(new Option(ad ? ad(x) : x, x, false, x === onceki)); });
     if (liste.indexOf(onceki) < 0) sec.selectedIndex = 0;
   }
   function depolamalar() {
@@ -802,7 +838,7 @@ const BETIK = () => `
     document.querySelector('[data-pay]').textContent = bicim(s.al[1] - s.sat[1]);
   }
   el.marka.addEventListener('change', function () {
-    doldur(el.model, modelleri(el.marka.value).map(function (m) { return m[0]; }), el.model.value);
+    doldur(el.model, modelleri(el.marka.value).map(function (m) { return m[0]; }), el.model.value, adla);
     doldur(el.depolama, depolamalar().map(function (d) { return d[0]; }), el.depolama.value);
     guncelle();
   });
@@ -872,7 +908,7 @@ ${L(`    ozet.textContent = el.pil.options[el.pil.selectedIndex].text + ' · De�
 
 // ---------- Sayfa ----------
 function sayfa() {
-const ACIKLAMA = L("Telefonunun gerçek değerini öğren. İlanını koy, şehrindeki onaylı telefoncular teklif versin; mağazaların vitrinini gezmeden gez. Google Play ve App Store'da.", 'Find out what your phone is really worth. Post a listing and let verified phone shops in your city make offers; browse their shop windows without leaving home. On Google Play and the App Store.');
+const ACIKLAMA = L("Telefonunun gerçek değerini öğren. İlanını koy, şehrindeki onaylı telefoncular teklif versin; mağazaların vitrinini gezmeden gez. Google Play ve App Store'da.", 'Find out what your phone is really worth. Post a listing and let verified phone stores in your city make offers; browse their storefronts without leaving home. On Google Play and the App Store.');
 const BASLIK = L('ONCEP — Telefonunu sat, mağazalar teklif versin', 'ONCEP — Sell your phone, let stores make offers');
 const ADRES = `https://oncep.com.tr${KOK()}`;
 
@@ -894,12 +930,13 @@ return `<!DOCTYPE html>
 <meta property="og:url" content="${ADRES}">
 <meta property="og:site_name" content="ONCEP">
 <meta property="og:locale" content="${L('tr_TR', 'en_US')}">
-<meta property="og:image" content="https://oncep.com.tr/paylasim.png">
+<meta property="og:locale:alternate" content="${L('en_US', 'tr_TR')}">
+<meta property="og:image" content="https://oncep.com.tr/${L('paylasim.png', 'paylasim-en.png')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${L('ONCEP: Telefonunu sat, mağazalar teklif versin.', 'ONCEP: Sell your phone, let stores make offers.')}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://oncep.com.tr/paylasim.png">
+<meta name="twitter:image" content="https://oncep.com.tr/${L('paylasim.png', 'paylasim-en.png')}">
 <meta name="twitter:title" content="${BASLIK}">
 <meta name="twitter:description" content="${ACIKLAMA}">
 <meta name="theme-color" content="#FFFFFF">

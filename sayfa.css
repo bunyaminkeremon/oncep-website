@@ -66,7 +66,11 @@ h2 { margin: 0 0 10px; font-size: 20px; font-weight: 700; line-height: 1.3; lett
 .ilan-ana { max-width: 680px; padding-top: 72px; padding-bottom: 96px; }
 .ilan-kart { background: #FFFFFF; border-radius: 24px; padding: clamp(24px, 5vw, 44px); box-shadow: 0 1px 0 var(--cizgi), 0 24px 48px rgba(15, 27, 61, 0.08); display: flex; flex-direction: column; gap: 18px; }
 .ilan-kart h1 { margin: 0; }
-.ilan-kart h1 em { font-style: normal; color: var(--turuncu); }
+.ilan-kart h1 em, .ilan-kart .kart-baslik em { font-style: normal; color: var(--turuncu); }
+/* 404: iki dilin kartı alt alta; İngilizce başlık h2 ama h1 boyunda. */
+.ilan-kart + .ilan-kart { margin-top: 20px; }
+.ilan-kart .kart-baslik { margin: 0; font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; letter-spacing: -1.4px; font-weight: 700; text-wrap: balance; }
+.alt nav.alt-en { font-size: 13px; }
 .ilan-kart > p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--metin); }
 .ilan-kart > p.alt-yazi { font-size: 14px; color: var(--soluk); }
 .ilan-kart > p.not { font-size: 14px; color: var(--soluk); }
