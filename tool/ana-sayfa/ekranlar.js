@@ -301,7 +301,7 @@ S.ayarlar = () => {
 };
 
 S.magazaKesfet = () => {
-  const u = (n, who, p, c) => scard('padding: 8px;', row(`<div style="width: 58px;">${ph(58, c, K.tint, 8)}</div>${col(`${t(n, 12, 800)}${t(who, 10, 600, K.mut)}${row(t('Min. teklif', 9, 700, K.mut) + t(`${p} TL`, 12, 800, K.org), 4)}`, 2, 'flex: 1; min-width: 0;')}${ic('heart', 15, K.navy)}`, 9));
+  const u = (n, who, p, c) => scard('padding: 8px;', row(`<div style="width: 58px;">${ph(58, c, K.tint, 8)}</div>${col(`${t(n, 12, 800)}${t(who, 10, 600, K.mut)}${row(t('Fiyat', 9, 700, K.mut) + t(`${p} TL`, 12, 800, K.org), 4)}`, 2, 'flex: 1; min-width: 0;')}${ic('heart', 15, K.navy)}`, 9));
   return phone(`
     <div style="display: flex; align-items: center; gap: 8px; height: 34px; border-radius: 10px; background: #FFFFFF; box-shadow: inset 0 0 0 1px ${K.fld}; padding: 0 10px;">${ic('search', 14, K.mut)}${t('Marka, model veya kullanıcı ara', 11, 500, K.mut)}</div>
     <div style="display: flex; gap: 6px;">${cbtn(`${ic('sliders', 13, '#FFFFFF')}Filtrele`, 'navy', 'flex: 1; padding: 7px;')}${cbtn(`${ic('sort', 13, K.navy)}Sırala`, 'out', 'flex: 1; padding: 7px;')}</div>
@@ -313,7 +313,7 @@ S.magazaKesfet = () => {
 };
 
 S.teklifVer = () => phone(`
-  ${scard('', row(`<div style="width: 50px;">${ph(50, RENK.mor)}</div>${col(`${t('iPhone 14 Pro 256 GB', 12, 800)}${t('Ahmet Y. · Üsküdar', 10, 600, K.mut)}${row(t('Min. teklif', 9, 700, K.mut) + t('35.000 TL', 12, 800, K.org), 4)}`, 2)}`, 10))}
+  ${scard('', row(`<div style="width: 50px;">${ph(50, RENK.mor)}</div>${col(`${t('iPhone 14 Pro 256 GB', 12, 800)}${t('Ahmet Y. · Üsküdar', 10, 600, K.mut)}${row(t('Fiyat', 9, 700, K.mut) + t('35.000 TL', 12, 800, K.org), 4)}`, 2)}`, 10))}
   ${scard('', col(`${lab('SATICI VE KONUM', K.ink)}${t('Ahmet Y. · İstanbul / Üsküdar', 11, 600, K.sub)}`, 4))}
 `, {
   title: 'Kullanıcı İlanı', back: true,
