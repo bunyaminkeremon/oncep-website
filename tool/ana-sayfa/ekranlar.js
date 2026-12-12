@@ -345,7 +345,7 @@ S.magazaProfil = () => {
     ${grid(3, st(L('Aktif İlan', 'Active'), '18') + st(L('Satılan', 'Sold'), '64') + st(L('Görüntülenme', 'Views'), L('3.240', '3,240')), 6)}
     ${lab(L('MAĞAZA İLANLARIM', 'MY STORE LISTINGS'))}
     ${grid(4, [L('Aktif', 'Active'), L('Beklemede', 'Pending'), L('Pasif', 'Inactive'), L('Satılan', 'Sold')].map((s, i) => `<span style="text-align: center; padding: 6px 2px; border-radius: 8px; font-size: 9px; font-weight: 800; ${i === 0 ? `background: ${K.navy}; color: #FFFFFF;` : `background: #FFFFFF; color: ${K.sub}; box-shadow: inset 0 0 0 1px ${K.fld};`}">${s}</span>`).join(''), 4)}
-    ${scard('padding: 2px 12px;', m('tag', L('Verdiğim Teklifler', 'Offers I Made'), L('6 açık', '6 open')) + m('heart', L('Favorilerim', 'Favorites'), '11') + m('star', L('Yorumlar', 'Reviews')) + m('eye', L('Mağaza sayfam', 'My store page')))}
+    ${scard('padding: 2px 12px;', m('tag', L('Verdiğim Teklifler', 'Offers I Made'), L('6 açık', '6 open')) + m('heart', L('Favorilerim', 'My Favorites'), '11') + m('star', L('Yorumlar', 'Reviews')) + m('eye', L('Mağaza sayfam', 'My store page')))}
     ${cbtn(`${ic('plus', 14, '#FFFFFF')}${L('Yeni ilan', 'New listing')}`, 'org', 'padding: 10px;')}
   `, { title: L('Mağaza Profilim', 'My Store Profile'), nav: navS(3), gap: 9 });
 };
