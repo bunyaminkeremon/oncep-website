@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Listing on ONCEP</title>
+<meta name="description" content="This listing is on the ONCEP app. Open it in the app to see the details.">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6824097707">
+<meta property="og:title" content="Listing on ONCEP">
+<meta property="og:description" content="This listing is on the ONCEP app. Open it in the app to see the details.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ONCEP">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://oncep.com.tr/paylasim.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ONCEP: Sell your phone, let stores make offers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://oncep.com.tr/paylasim.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sayfa.css">
+</head>
+<body class="ilan-sayfa">
+  <a class="icerige-gec" href="#icerik">Skip to content</a>
+  <header class="ust">
+    <div class="kap">
+      <a class="logo" href="/en/" aria-label="ONCEP home"><b>ON</b><i>CEP</i></a>
+      <nav class="ana-nav" aria-label="Site"><a href="/en/#hesap">Check value</a><a href="/en/#gez">Browse stores</a><a href="/en/#ozellikler">Features</a><a href="/en/#sss">FAQ</a></nav>
+      <div class="ust-sag">
+        <nav class="dil" aria-label="Dil / Language"><a href="/" hreflang="tr" lang="tr">TR</a><a href="/en/" hreflang="en" lang="en" aria-current="true">EN</a></nav>
+        <a class="cta" href="/en/">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="icerik" class="ilan-ana">
+    <div class="ilan-kart">
+    <p class="alt-yazi" id="tur"><b>Listing</b> · ONCEP</p>
+    <h1>This listing is<br><em>on ONCEP.</em></h1>
+    <p id="aciklama">Open the listing in the ONCEP app to see the details and message the store.</p>
+
+    <div class="dugmeler">
+      <a class="dugme ana" id="uygulamada-ac" href="oncep://ilan">Open in the app</a>
+      <a class="dugme ikincil" href="/en/">What is ONCEP?</a>
+    </div>
+
+    <p class="not">This button does not work if the app is not installed. Download ONCEP from <a href="https://play.google.com/store/apps/details?id=com.oncep.mobile" target="_blank" rel="noopener">Google Play</a> or the <a href="https://apps.apple.com/tr/app/oncep-2-el-telefon-al-sat/id6824097707" target="_blank" rel="noopener">App Store</a>.</p>
+    </div>
+  </main>
+
+  <footer class="alt">
+    <div class="kap">
+      <div class="alt-ust">
+        <a class="logo" href="/en/" aria-label="ONCEP home"><b>ON</b><i>CEP</i></a>
+        <nav aria-label="Legal and contact"><a href="/en/privacy">Privacy</a><a href="/en/terms">Terms of Use</a><a href="/en/kvkk">KVKK Privacy Notice</a><a href="/en/delete-account">Delete account</a><a href="mailto:destek@oncep.com.tr">destek@oncep.com.tr</a></nav>
+      </div>
+      <p class="telif">© 2026 ONCEP · Second-hand phone marketplace</p>
+    </div>
+  </footer>
+
+  <script>
+    // /ilan/123 → oncep://ilan/123, /kullanici-ilani/123 → oncep://kullanici-ilani/123
+    // (İngilizcesi /en/ilan/123). Dil düğmesi aynı ilanın öbür dildeki adresine gider.
+    // Uygulamanın ayrıştırıcısı (DeepLinkService.parse) ikisini de tanıyor.
+    // Kimlik yalnız rakamsa kullanılıyor; değilse düğme uygulamayı ilansız açar.
+    (function () {
+      var m = location.pathname.match(/^(?:\/en)?\/(ilan|kullanici-ilani)\/(\d+)\/?$/);
+      if (!m) return;
+      var yol = '/' + m[1] + '/' + m[2];
+      document.querySelector('.dil a[hreflang="tr"]').href = yol;
+      document.querySelector('.dil a[hreflang="en"]').href = '/en' + yol;
+      document.getElementById('uygulamada-ac').href = 'oncep://' + m[1] + '/' + m[2];
+      if (m[1] === 'kullanici-ilani') {
+        document.getElementById('tur').innerHTML = '<b>User listing</b> · ONCEP';
+        // Kullanıcı ilanına teklifi MAĞAZALAR veriyor; mağaza ilanında ise
+        // alıcı mağazaya yazıyor (eski metin her ilana "teklif ver" diyordu).
+        document.getElementById('aciklama').textContent =
+          'Open the listing in the ONCEP app to see the details and make an offer with your store account.';
+      }
+    })();
+  </script>
+</body>
+</html>

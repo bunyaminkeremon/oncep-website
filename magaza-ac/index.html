@@ -34,7 +34,10 @@
     <div class="kap">
       <a class="logo" href="/" aria-label="ONCEP ana sayfa"><b>ON</b><i>CEP</i></a>
       <nav class="ana-nav" aria-label="Site"><a href="/#hesap">Değer hesapla</a><a href="/#gez">Mağazaları gez</a><a href="/#ozellikler">Özellikler</a><a href="/#sss">Sorular</a></nav>
-      <a class="cta" href="/">Ana sayfa</a>
+      <div class="ust-sag">
+        <nav class="dil" aria-label="Dil / Language"><a href="/" hreflang="tr" lang="tr" aria-current="true">TR</a><a href="/en/" hreflang="en" lang="en">EN</a></nav>
+        <a class="cta" href="/">Ana sayfa</a>
+      </div>
     </div>
   </header>
 
@@ -64,11 +67,16 @@
   </footer>
 
   <script>
-    // /magaza/7 → oncep://magaza/7 (DeepLinkService.parse tanıyor). Kimlik
+    // /magaza/7 → oncep://magaza/7 (DeepLinkService.parse tanıyor; İngilizcesi
+    // /en/magaza/7, dil düğmesi öbür dildeki adrese gider). Kimlik
     // yalnız rakamsa kullanılıyor; değilse düğme uygulamayı mağazasız açar.
     (function () {
-      var m = location.pathname.match(/^\/magaza\/(\d+)\/?$/);
-      if (m) document.getElementById('uygulamada-ac').href = 'oncep://magaza/' + m[1];
+      var m = location.pathname.match(/^(?:\/en)?\/(magaza)\/(\d+)\/?$/);
+      if (!m) return;
+      var yol = '/' + m[1] + '/' + m[2];
+      document.querySelector('.dil a[hreflang="tr"]').href = yol;
+      document.querySelector('.dil a[hreflang="en"]').href = '/en' + yol;
+      document.getElementById('uygulamada-ac').href = 'oncep://magaza/' + m[2];
     })();
   </script>
 </body>
