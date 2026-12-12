@@ -31,6 +31,12 @@ a:hover { color: var(--turuncu-koyu); }
 .ana-nav a:hover { color: var(--turuncu-koyu); }
 .ust .cta { text-decoration: none; background: var(--lacivert); color: #FFFFFF; padding: 11px 18px; border-radius: 10px; font-size: 15px; font-weight: 600; white-space: nowrap; }
 .ust .cta:hover { color: #FFFFFF; background: #141B66; }
+/* Dil düğmesi (TR | EN). Seçili dil dolu, öbürü bağlantı. */
+.ust-sag { display: flex; align-items: center; gap: 14px; }
+.dil { display: flex; border: 1px solid var(--cizgi); border-radius: 9px; padding: 3px; gap: 2px; }
+.dil a { text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--metin); padding: 6px 9px; border-radius: 6px; line-height: 1; }
+.dil a:hover { color: var(--turuncu-koyu); }
+.dil a[aria-current] { background: var(--yumusak); color: var(--murekkep); }
 
 /* Belge sayfaları: gizlilik, kvkk, kullanım şartları, hesap silme */
 main { max-width: 1280px; margin: 0 auto; padding: 56px var(--kenar) 80px; }

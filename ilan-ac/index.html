@@ -34,7 +34,10 @@
     <div class="kap">
       <a class="logo" href="/" aria-label="ONCEP ana sayfa"><b>ON</b><i>CEP</i></a>
       <nav class="ana-nav" aria-label="Site"><a href="/#hesap">Değer hesapla</a><a href="/#gez">Mağazaları gez</a><a href="/#ozellikler">Özellikler</a><a href="/#sss">Sorular</a></nav>
-      <a class="cta" href="/">Ana sayfa</a>
+      <div class="ust-sag">
+        <nav class="dil" aria-label="Dil / Language"><a href="/" hreflang="tr" lang="tr" aria-current="true">TR</a><a href="/en/" hreflang="en" lang="en">EN</a></nav>
+        <a class="cta" href="/">Ana sayfa</a>
+      </div>
     </div>
   </header>
 
@@ -64,12 +67,16 @@
   </footer>
 
   <script>
-    // /ilan/123 → oncep://ilan/123, /kullanici-ilani/123 → oncep://kullanici-ilani/123.
+    // /ilan/123 → oncep://ilan/123, /kullanici-ilani/123 → oncep://kullanici-ilani/123
+    // (İngilizcesi /en/ilan/123). Dil düğmesi aynı ilanın öbür dildeki adresine gider.
     // Uygulamanın ayrıştırıcısı (DeepLinkService.parse) ikisini de tanıyor.
     // Kimlik yalnız rakamsa kullanılıyor; değilse düğme uygulamayı ilansız açar.
     (function () {
-      var m = location.pathname.match(/^\/(ilan|kullanici-ilani)\/(\d+)\/?$/);
+      var m = location.pathname.match(/^(?:\/en)?\/(ilan|kullanici-ilani)\/(\d+)\/?$/);
       if (!m) return;
+      var yol = '/' + m[1] + '/' + m[2];
+      document.querySelector('.dil a[hreflang="tr"]').href = yol;
+      document.querySelector('.dil a[hreflang="en"]').href = '/en' + yol;
       document.getElementById('uygulamada-ac').href = 'oncep://' + m[1] + '/' + m[2];
       if (m[1] === 'kullanici-ilani') {
         document.getElementById('tur').innerHTML = '<b>Kullanıcı ilanı</b> · ONCEP';
