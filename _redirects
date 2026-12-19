@@ -1,0 +1,43 @@
+# Yayına alınan adres -> dosya (200 = yönlendirme yok, adres aynı kalır).
+# Yeni sayfa eklenince hem eğik çizgisiz hem eğik çizgili satırını ekle.
+/ /index.html 200
+/gizlilik /gizlilik/index.html 200
+/gizlilik/ /gizlilik/index.html 200
+/kullanim-sartlari /kullanim-sartlari/index.html 200
+/kullanim-sartlari/ /kullanim-sartlari/index.html 200
+/kvkk /kvkk/index.html 200
+/kvkk/ /kvkk/index.html 200
+/hesap-silme /hesap-silme/index.html 200
+/hesap-silme/ /hesap-silme/index.html 200
+/ilan-ac /ilan-ac/index.html 200
+/ilan-ac/ /ilan-ac/index.html 200
+/magaza-ac /magaza-ac/index.html 200
+/magaza-ac/ /magaza-ac/index.html 200
+/en /en/index.html 200
+/en/ /en/index.html 200
+/en/privacy /en/privacy/index.html 200
+/en/privacy/ /en/privacy/index.html 200
+/en/terms /en/terms/index.html 200
+/en/terms/ /en/terms/index.html 200
+/en/kvkk /en/kvkk/index.html 200
+/en/kvkk/ /en/kvkk/index.html 200
+/en/delete-account /en/delete-account/index.html 200
+/en/delete-account/ /en/delete-account/index.html 200
+/en/ilan-ac /en/ilan-ac/index.html 200
+/en/ilan-ac/ /en/ilan-ac/index.html 200
+/en/magaza-ac /en/magaza-ac/index.html 200
+/en/magaza-ac/ /en/magaza-ac/index.html 200
+
+# Paylaşılan bağlantılar (uygulama yüklü değilse bu sayfalar açılır).
+/ilan/:id /ilan-ac/index.html 200
+/ilan/:id/ /ilan-ac/index.html 200
+/kullanici-ilani/:id /ilan-ac/index.html 200
+/kullanici-ilani/:id/ /ilan-ac/index.html 200
+/magaza/:id /magaza-ac/index.html 200
+/magaza/:id/ /magaza-ac/index.html 200
+/en/ilan/:id /en/ilan-ac/index.html 200
+/en/ilan/:id/ /en/ilan-ac/index.html 200
+/en/kullanici-ilani/:id /en/ilan-ac/index.html 200
+/en/kullanici-ilani/:id/ /en/ilan-ac/index.html 200
+/en/magaza/:id /en/magaza-ac/index.html 200
+/en/magaza/:id/ /en/magaza-ac/index.html 200
