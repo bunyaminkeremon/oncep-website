@@ -6,6 +6,10 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
+  // DNS kaydı turuncu bulut (Proxied) iken bu adresi Worker karşılar; gri iken
+  // istek DNS'teki eski sunucuya gider. www ve http yönlendirmesi panodaki
+  // Redirect Rule'da (Worker yalnız durağan dosya, yönlendirme yapamaz).
+  "routes": [{ "pattern": "oncep.com.tr/*", "zone_name": "oncep.com.tr" }],
   "assets": {
     "directory": "./",
     // Adresler _redirects'te tek tek yazılı: /kvkk ve /en/ yönlendirmesiz 200
