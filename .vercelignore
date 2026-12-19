@@ -1,2 +1,6 @@
 tool
 README.md
+wrangler.jsonc
+_headers
+_redirects
+.assetsignore

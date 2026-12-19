@@ -1,0 +1,16 @@
+{
+  // Cloudflare Workers (yalnız durağan dosyalar, betik yok). Dağıtım: main'e push.
+  // "name" panodaki Worker adıyla aynı kalmalı, yoksa dağıtım düşer.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oncep-website",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./",
+    // Adresler _redirects'te tek tek yazılı: /kvkk ve /en/ yönlendirmesiz 200
+    // döner (canonical adresler, uygulama bağlantıları ve mağaza formları buna bakıyor).
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}

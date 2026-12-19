@@ -1,7 +1,8 @@
-// vercel.json'daki Content-Security-Policy'nin script-src özetlerini yayınlanan
-// HTML'deki satır içi betiklerden hesaplar.
+// _headers'taki (Cloudflare) Content-Security-Policy'nin script-src özetlerini
+// yayınlanan HTML'deki satır içi betiklerden hesaplar. vercel.json durdukça
+// oradaki politikayı da aynı tutar; dosya silinince yalnız _headers kalır.
 //
-//   node tool/csp/uret.js            → özetleri vercel.json'a yazar
+//   node tool/csp/uret.js            → özetleri _headers'a (ve varsa vercel.json'a) yazar
 //   node tool/csp/uret.js --kontrol  → yalnız denetler; uyuşmazlıkta çıkış kodu 1
 //
 // Satır içi bir <script> değişince yeniden çalıştır: özet tutmazsa tarayıcı
@@ -9,7 +10,7 @@
 // tool/ana-sayfa/uret.js index.html'i yazdıktan sonra bunu kendisi çağırıyor.
 //
 // Yalnız script-src'deki 'sha…-' parçalarına dokunur; politikanın geri kalanı
-// vercel.json'da elle yönetilir. Veri blokları (application/json, ld+json)
+// _headers'ta elle yönetilir. Veri blokları (application/json, ld+json)
 // çalıştırılmadığı için CSP'ye takılmaz, özetlenmez.
 //
 // Ayrıca CSP'nin engelleyeceği iki şeyi hata sayar: satır içi olay işleyicisi
@@ -20,15 +21,17 @@ const path = require('path');
 const crypto = require('crypto');
 
 const KOK = path.join(__dirname, '..', '..');
+const BASLIKLAR = path.join(KOK, '_headers');
 const VERCEL = path.join(KOK, 'vercel.json');
-const CSP = 'content-security-policy';
+const CSP_SATIRI = /^([ \t]+Content-Security-Policy:[ \t]*)(.+?)[ \t]*$/gim;
+const CSP_JSON = /("key":\s*"Content-Security-Policy",\s*"value":\s*")([^"]+)(?=")/gi;
 
-// Vercel'in yayına hiç almadığı klasörler + .vercelignore. Desenler köke
+// Yayına hiç gitmeyen klasörler + .assetsignore. Desenler köke
 // bağlı eşleşir; şüphede dosyayı taramak güvenli taraf (fazladan özet zararsız,
 // eksik özet betiği kırar).
 function yoksayilanlar() {
   const desenler = ['.git', 'node_modules', '.vercel'];
-  const dosya = path.join(KOK, '.vercelignore');
+  const dosya = path.join(KOK, '.assetsignore');
   if (fs.existsSync(dosya)) {
     for (const satir of fs.readFileSync(dosya, 'utf8').split(/\r?\n/)) {
       const d = satir.trim();
@@ -103,13 +106,17 @@ function tara(dosya) {
   return { betikler, hatalar };
 }
 
-function cspBul(json) {
-  const bulunan = [];
-  for (const kural of json.headers || []) {
-    for (const b of kural.headers || []) if (String(b.key).toLowerCase() === CSP) bulunan.push(b);
-  }
-  if (bulunan.length !== 1) throw new Error(`vercel.json'da tek bir Content-Security-Policy başlığı bekleniyordu, ${bulunan.length} bulundu`);
-  return bulunan[0];
+// CSP'nin yazılı olduğu dosyalar. Dosyayı baştan biçimlendirmemek için yalnız
+// politika dizesi değiştirilir.
+function hedefler() {
+  const sonuc = [{ ad: '_headers', yol: BASLIKLAR, desen: CSP_SATIRI }];
+  if (fs.existsSync(VERCEL)) sonuc.push({ ad: 'vercel.json', yol: VERCEL, desen: CSP_JSON });
+  return sonuc.map((h) => {
+    const ham = fs.readFileSync(h.yol, 'utf8');
+    const bulunan = [...ham.matchAll(h.desen)];
+    if (bulunan.length !== 1) throw new Error(`${h.ad} içinde tek bir Content-Security-Policy bekleniyordu, ${bulunan.length} bulundu`);
+    return { ...h, ham, deger: bulunan[0][2] };
+  });
 }
 
 const OZET_PARCASI = /^'sha(256|384|512)-[A-Za-z0-9+/=_-]+'$/;
@@ -135,62 +142,52 @@ function scriptSrcAyir(deger) {
   return { yonergeler, i, parcalar };
 }
 
-// vercel.json'ı baştan biçimlendirmemek için yalnız CSP dizesini değiştirir.
 function guncelle({ kontrol = false, sessiz = false } = {}) {
-  const ayrinti = (s) => { if (!sessiz) console.log(s); };
-  const yaz = (s) => console.log(s);
-  const ham = fs.readFileSync(VERCEL, 'utf8');
-  const json = JSON.parse(ham);
-  const baslik = cspBul(json);
-  const { yonergeler, i, parcalar } = scriptSrcAyir(baslik.value);
+  const ayrinti = (m) => { if (!sessiz) console.log(m); };
   const { dosyalar, betikler, hatalar, ozetler } = hesapla();
-
-  const mevcut = parcalar.filter((p) => OZET_PARCASI.test(p)).map((p) => p.slice(1, -1).replace(/^sha256-/, ''));
-  const eksik = ozetler.filter((o) => !mevcut.includes(o));
-  const fazla = mevcut.filter((o) => !ozetler.includes(o));
+  const liste = hedefler();
 
   ayrinti(`${dosyalar.length} HTML dosyası, ${betikler.length} satır içi betik, ${ozetler.length} farklı özet`);
   for (const b of betikler) ayrinti(`  ${b.dosya}:${b.satir}  sha256-${b.ozet}`);
 
-  if (kontrol) {
-    for (const o of eksik) {
-      const b = betikler.find((x) => x.ozet === o);
-      hatalar.push(`CSP'de eksik özet: ${b.dosya}:${b.satir} sha256-${o} (node tool/csp/uret.js çalıştır)`);
+  if (!kontrol && hatalar.length) {
+    for (const h of hatalar) console.error('HATA ' + h);
+    throw new Error('CSP\'nin engelleyeceği yapılar var; önce onları düzelt');
+  }
+
+  for (const hedef of liste) {
+    const { yonergeler, i, parcalar } = scriptSrcAyir(hedef.deger);
+    const mevcut = parcalar.filter((p) => OZET_PARCASI.test(p)).map((p) => p.slice(1, -1).replace(/^sha256-/, ''));
+    const eksik = ozetler.filter((o) => !mevcut.includes(o));
+    const fazla = mevcut.filter((o) => !ozetler.includes(o));
+
+    if (kontrol) {
+      for (const o of eksik) {
+        const b = betikler.find((x) => x.ozet === o);
+        hatalar.push(`${hedef.ad}: eksik özet ${b.dosya}:${b.satir} sha256-${o} (node tool/csp/uret.js çalıştır)`);
+      }
+      for (const o of fazla) hatalar.push(`${hedef.ad}: artık kullanılmayan özet ${o} (node tool/csp/uret.js çalıştır)`);
+      continue;
     }
-    for (const o of fazla) hatalar.push(`CSP'de artık kullanılmayan özet: ${o} (node tool/csp/uret.js çalıştır)`);
+    if (!eksik.length && !fazla.length) {
+      console.log(`${hedef.ad} CSP özetleri güncel.`);
+      continue;
+    }
+    const yeniParcalar = parcalar.filter((p) => !OZET_PARCASI.test(p)).concat(ozetler.map((o) => `'sha256-${o}'`));
+    yonergeler[i] = ['script-src', ...yeniParcalar].join(' ');
+    fs.writeFileSync(hedef.yol, hedef.ham.replace(hedef.desen, (_, on) => on + yonergeler.join('; ')), 'utf8');
+    console.log(`${hedef.ad} CSP güncellendi: ${eksik.length} özet eklendi, ${fazla.length} özet çıkarıldı.`);
+  }
+
+  if (kontrol) {
+    if (new Set(liste.map((h) => h.deger)).size > 1) hatalar.push('_headers ile vercel.json CSP\'si farklı');
     if (hatalar.length) {
       for (const h of hatalar) console.error('HATA ' + h);
       process.exitCode = 1;
       return false;
     }
-    yaz('CSP özetleri sayfalarla eşleşiyor.');
-    return true;
+    console.log('CSP özetleri sayfalarla eşleşiyor.');
   }
-
-  if (hatalar.length) {
-    for (const h of hatalar) console.error('HATA ' + h);
-    throw new Error('CSP\'nin engelleyeceği yapılar var; önce onları düzelt');
-  }
-
-  if (!eksik.length && !fazla.length) {
-    yaz('vercel.json CSP özetleri güncel.');
-    return true;
-  }
-  const yeniParcalar = parcalar.filter((p) => !OZET_PARCASI.test(p)).concat(ozetler.map((o) => `'sha256-${o}'`));
-  yonergeler[i] = ['script-src', ...yeniParcalar].join(' ');
-  const yeniDeger = yonergeler.join('; ');
-  const eskiDize = JSON.stringify(baslik.value);
-  let yeni;
-  if (ham.split(eskiDize).length === 2) {
-    yeni = ham.replace(eskiDize, () => JSON.stringify(yeniDeger));
-  } else {
-    baslik.value = yeniDeger;
-    const crlf = ham.includes('\r\n');
-    yeni = JSON.stringify(json, null, 2) + '\n';
-    if (crlf) yeni = yeni.replace(/\n/g, '\r\n');
-  }
-  fs.writeFileSync(VERCEL, yeni, 'utf8');
-  yaz(`vercel.json CSP güncellendi: ${eksik.length} özet eklendi, ${fazla.length} özet çıkarıldı.`);
   return true;
 }
 

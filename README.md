@@ -15,11 +15,17 @@ node tool/ana-sayfa/uret.js
 
 Değer hesabı şimdilik bu tahmini tabloyla çalışıyor; uygulama yayına girip yeterli teklif birikince `GET api/PhoneValue/estimate` ucuna bağlanacak.
 
-`tool/` klasörü ve bu README `.vercelignore` ile yayına gitmez.
+`tool/` klasörü ve bu README `.assetsignore` ile yayına gitmez.
+
+## Yayın (Cloudflare Workers)
+
+`main`e push = canlı. Ayar `wrangler.jsonc`, adresler `_redirects`, başlıklar `_headers`. Yeni sayfa ekleyince `_redirects`e iki satırını (eğik çizgili ve çizgisiz) ekle; yoksa 404 döner. Yerelde denemek için: `npx wrangler dev`.
+
+`vercel.json` ve `.vercelignore` taşıma tamamlanana kadar geri dönüş için duruyor.
 
 ## Güvenlik başlıkları
 
-Başlıklar (CSP dahil) `vercel.json`'da. CSP satır içi betiklere yalnız özetle izin verir: bir sayfadaki `<script>` değişince `node tool/csp/uret.js` çalıştır (özetleri yazar; `--kontrol` yalnız denetler). Ana sayfa üreteci bunu kendisi çağırır; `onclick=` gibi satır içi işleyici ve `javascript:` bağlantısı kullanma, CSP engeller.
+Başlıklar (CSP dahil) `_headers`'ta. CSP satır içi betiklere yalnız özetle izin verir: bir sayfadaki `<script>` değişince `node tool/csp/uret.js` çalıştır (özetleri yazar; `--kontrol` yalnız denetler). Ana sayfa üreteci bunu kendisi çağırır; `onclick=` gibi satır içi işleyici ve `javascript:` bağlantısı kullanma, CSP engeller.
 
 ## Paylaşım görseli
 

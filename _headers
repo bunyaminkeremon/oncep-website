@@ -1,0 +1,11 @@
+# Güvenlik başlıkları. CSP özetlerini node tool/csp/uret.js yazar.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-hZ5op0+Gtgv0zuY9ANeCeELRl9FvlqkSvKf+zj3N0V0=' 'sha256-lvvT4OmSrTNsq0yBcHTpjufXJqstdqodaMHcWajsD2s=' 'sha256-DamCoPgB/VkDCPsu0R6X4sJsz1c66vGlUGBXLu04Yxg=' 'sha256-ouTeey4WcYVNqFOoQYUIn2+LrArxrSB7BDLsVQRt6RA=' 'sha256-BU3e9ZpEXOFNE+b1jrk5B3K3w6rbNDmlfd0Cme64iJI=' 'sha256-Sjwt1jgZ+HJrbAmGdv3hVoehbmakV0aw2viaWDjxQFY=' 'sha256-3HB82iYe8B1DWPMsf9MlBPHMHZfMmHl25u/X1fMLsYM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+
+/.well-known/apple-app-site-association
+  Content-Type: application/json
